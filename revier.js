@@ -3,7 +3,7 @@
   bar.innerHTML = `
     <dl id="revier-messwerte">
       <div>
-        <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0Z M12 9v9"/></svg><span id="condition">Wetter</span></dt>
+        <dt><svg id="weather-icon" viewBox="0 0 32 32" aria-hidden="true" visibility="hidden"></svg><span id="condition">Wetter</span></dt>
         <dd id="temperature">–</dd>
       </div>
       <div class="wind">
@@ -27,16 +27,28 @@
   const set = (id, value) => { document.getElementById(id).textContent = value; };
   const rounded = (value, unit) => Number.isFinite(value) ? Math.round(value) + ' ' + unit : '–';
 
-  function condition(code) {
-    if ([0, 1, 2, 3].includes(code)) return ['Klar', 'Heiter', 'Wolkig', 'Bedeckt'][code];
-    if ([45, 48].includes(code)) return 'Nebel';
-    if ([51, 53, 55].includes(code)) return 'Nieselregen';
-    if ([56, 57, 66, 67].includes(code)) return 'Eisregen';
-    if ([61, 63, 65].includes(code)) return 'Regen';
-    if ([71, 73, 75, 77, 85, 86].includes(code)) return 'Schnee';
-    if ([80, 81, 82].includes(code)) return 'Schauer';
-    if ([95, 96, 99].includes(code)) return 'Gewitter';
-    return 'Wetter';
+  const sun = '<circle cx="16" cy="16" r="6"/><path d="M16 3v3m0 20v3M3 16h3m20 0h3M7 7l2 2m14 14 2 2M7 25l2-2M23 9l2-2"/>';
+  const moon = '<path d="M17 3a13 13 0 1 0 12 17A12 12 0 0 1 17 3Z"/>';
+  const cloud = '<path fill="var(--strandweiss)" stroke="none" d="M8 23a6 6 0 0 1-1-12 9 9 0 0 1 17 2 5 5 0 1 1 1 10Z"/>';
+  const smallCloud = '<path fill="var(--strandweiss)" stroke="none" d="M9 27a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 1 1 3 9Z"/>';
+  const rain = '<path d="m9 26-2 3m9-3-2 3m9-3-2 3"/>';
+  const snow = '<path d="M7 27h4m-2-2v4m7-2h4m-2-2v4m7-2h4m-2-2v4"/>';
+
+  function condition(code, isDay) {
+    const sky = isDay === 0 ? moon : sun;
+    if (code === 0) return ['Klar', sky];
+    if (code === 1 || code === 2) {
+      return [code === 1 ? 'Heiter' : 'Wolkig', '<g transform="translate(-2 -2) scale(.8)">' + sky + '</g>' + smallCloud];
+    }
+    if (code === 3) return ['Bedeckt', cloud];
+    if ([45, 48].includes(code)) return ['Nebel', '<path d="M5 8h22M3 14h26M5 20h22M8 26h16"/>'];
+    if ([51, 53, 55].includes(code)) return ['Nieselregen', cloud + '<path d="M9 27v1m7-1v1m7-1v1"/>'];
+    if ([56, 57, 66, 67].includes(code)) return ['Eisregen', cloud + '<path d="m9 26-2 3m8-3h4m-2-2v4m6-2-2 3"/>'];
+    if ([61, 63, 65].includes(code)) return ['Regen', cloud + rain];
+    if ([71, 73, 75, 77, 85, 86].includes(code)) return ['Schnee', cloud + snow];
+    if ([80, 81, 82].includes(code)) return ['Schauer', cloud + rain];
+    if ([95, 96, 97, 99].includes(code)) return ['Gewitter', cloud + '<path fill="currentColor" stroke="none" d="m16 18-6 10h6l-2 4 10-10h-7l3-4Z"/>'];
+    return ['Wetter', ''];
   }
 
   async function load(url) {
@@ -46,9 +58,13 @@
   }
 
   async function weather() {
-    const data = await load('https://api.open-meteo.com/v1/forecast?latitude=54.76&longitude=8.29&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timeformat=unixtime').catch(() => null);
+    const data = await load('https://api.open-meteo.com/v1/forecast?latitude=54.76&longitude=8.29&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timeformat=unixtime').catch(() => null);
     const current = data?.current ?? {};
-    set('condition', condition(current.weather_code));
+    const [label, symbol] = condition(current.weather_code, current.is_day);
+    set('condition', label);
+    const icon = document.getElementById('weather-icon');
+    icon.innerHTML = symbol;
+    icon.setAttribute('visibility', symbol ? 'visible' : 'hidden');
     set('temperature', rounded(current.temperature_2m, '°C'));
     set('speed', rounded(current.wind_speed_10m, 'kn'));
     set('gust', 'Böen ' + rounded(current.wind_gusts_10m, 'kn'));

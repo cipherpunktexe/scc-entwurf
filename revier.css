@@ -40,3 +40,10 @@ a#revier:hover{background:color-mix(in srgb,var(--tiefblau) 90%,var(--strandweis
   #revier dl div{grid-template-columns:auto}
   #revier .gust{grid-column:1}
 }
+#revier #weather-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
