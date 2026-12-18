@@ -31,7 +31,7 @@
 }
 .seekarte button{transform:translate(-50%,-50%)}
 .meldung .station{top:20px;left:20px}
-.seekarte button:nth-child(1){left:63.1579%;top:36%}
+.seekarte button:nth-child(1){left:68.4211%;top:43.2%}
 .seekarte button:nth-child(2){left:50%;top:87.2%}
 .seekarte button:nth-child(3){left:25%;top:34%}
 .seekarte button[aria-pressed=true],.meldung .station{background:var(--segelorange);box-shadow:0 0 0 5px var(--tiefblau),0 0 0 7px var(--segelorange)}
