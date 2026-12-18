@@ -41,13 +41,13 @@
   max-width: none;
   margin-top: 12px;
 }
-.revier-forecasts, .revier-resource-grid {
+.revier-forecasts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 3vw, 32px);
   margin-top: 28px;
 }
-.revier-panel, .revier-resource-grid article {
+.revier-panel {
   min-width: 0;
   background: var(--strandweiss);
   border-radius: 14px;
@@ -72,31 +72,42 @@
 .revier-status { margin-top: 20px; }
 .revier-textlink { display: inline-block; margin-top: 16px; }
 .revier-resources { margin-top: clamp(36px, 5vw, 64px); }
-.revier-resource-grid { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
-.revier-resource-grid article { display: flex; flex-direction: column; align-items: flex-start; }
-.revier-note { margin-top: 12px; font-size: 14px; }
-.revier-frame-scroll {
-  width: 100%;
-  overflow-x: auto;
+.revier-map-preview {
+  display: grid;
+  grid-template-columns: clamp(110px, 24vw, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 36px);
+  background: var(--strandweiss);
+  color: var(--tiefblau);
+  text-decoration: none;
+  border-radius: 14px;
+  padding: clamp(16px, 2.5vw, 32px);
   margin-top: 18px;
-  border: 1px solid #092d432b;
-  border-radius: 10px;
-  background: white;
 }
-.revier-current-frame {
+.revier-map-preview img {
   display: block;
   width: 100%;
-  border: 0;
-  background: white;
+  height: auto;
+  border: 1px solid #092d432b;
+  border-radius: 6px;
 }
-.revier-current-frame { min-width: 900px; height: 1240px; }
-.revier-frame-hint { display: none; font-size: 13px; margin-top: 12px; }
-@media (max-width: 1080px) {
-  .revier-frame-hint { display: block; }
+.revier-map-preview h3 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 2.8vw, 36px);
+  letter-spacing: -.04em;
 }
+.revier-map-preview p { font-size: 15px; overflow-wrap: anywhere; }
+.revier-map-preview small {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: normal;
+}
+.revier-map-preview:hover { text-decoration: none; }
+.revier-map-preview:hover p { text-decoration: underline; }
 @media (max-width: 760px) {
   .revierseite { --pad: 6vw; }
-  .revier-intro, .revier-forecasts, .revier-resource-grid { grid-template-columns: 1fr; }
+  .revier-intro, .revier-forecasts { grid-template-columns: 1fr; }
   .revier-intro img { aspect-ratio: 2.6; }
   .revierseite #revier { margin-inline: calc(-1 * var(--pad)); border-radius: 0; padding-inline: 4%; }
   .revier-table td, .revier-table th { padding-inline: 4px; }
