@@ -1,17 +1,60 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title> Revier & Wetter · SCC Hörnum</title><link rel="stylesheet" href="SCC-Unterseiten.css"><link rel="stylesheet" href="SCC-Footer.css">
-<link rel="stylesheet" href="revier.css"><script defer src="revier.js"></script>
+<link rel="stylesheet" href="revier.css"><link rel="stylesheet" href="SCC-Revierseite.css"><script defer src="revier.js"></script>
 </head><body>
 <header><a class="brand" href="index.html"><img src="assets/logo.png" alt="SCC Hörnum">Sylter Catamaran<br>Club</a><nav id="nav" onclick="toggle(false)"><a href="index.html#club">Mitmachen</a><a href="SCC-Verein.html">Über uns</a><a href="SCC-Revier.html">Revier & Wetter</a><a href="SCC-Termine.html">Termine & Regatten</a></nav><a class="btn" href="https://scc.clubhaus.cloud/login">ClubHaus <svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"/></svg></a><button aria-controls="nav" aria-expanded="false" onclick="toggle()">Menü <svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"/></svg></button></header>
-<main class="subpage">
+<main class="subpage revierseite">
   <a class="back" href="index.html"><svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg> Zur Startseite</a>
-  <section aria-labelledby="page-title">
-    <div class="kicker">Hörnum · Hafen</div>
-    <h1 id="page-title">Revier &amp; Wetter</h1>
+  <section class="revier-intro" aria-labelledby="page-title">
+    <div>
+      <h1 id="page-title">Revier &amp; Wetter</h1>
+    </div>
+    <img src="assets/mitmachen-segelkurs.jpg" alt="Katamarane auf dem Wasser vor Sylt">
+  </section>
+
+  <section class="revier-current" aria-labelledby="current-title">
+    <div class="revier-heading">
+      <h2 id="current-title">Aktuell in Hörnum</h2>
+      <p id="stand" role="status">Wetter wird geladen …</p>
+    </div>
     <div id="revier"><span id="revier-messwerte">Für aktuelle Werte bitte JavaScript aktivieren.</span></div>
-    <p>Wetter und Wind von <a href="https://open-meteo.com/">Open-Meteo</a> <span id="stand"></span></p>
-    <p>Nächstes Hoch- oder Niedrigwasser in Ortszeit laut <a href="https://gezeiten.bsh.de/">Bundesamt für Seeschifffahrt und Hydrographie (BSH)</a>.</p>
-    <p><small>Daten gerundet bzw. gekürzt · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Angaben ohne Gewähr.</small></p>
+    <p class="revier-source"><a href="https://open-meteo.com/">Open-Meteo</a> · <a href="https://gezeiten.bsh.de/hoernum_hafen">BSH, Hörnum Hafen</a> · Ortszeit</p>
+  </section>
+
+  <div class="revier-forecasts">
+    <section class="revier-panel" aria-labelledby="wind-title">
+      <h2 id="wind-title">Windvorhersage · 24 h</h2>
+      <p class="revier-status" id="wind-status" role="status">Vorhersage wird geladen …</p>
+      <table class="revier-table" id="wind-table" hidden>
+        <thead><tr><th scope="col">Zeit</th><th scope="col">Wind aus</th><th scope="col">Wind</th><th scope="col">Böen</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <section class="revier-panel" aria-labelledby="tide-title">
+      <h2 id="tide-title">Hoch- und Niedrigwasser</h2>
+      <p class="revier-status" id="tide-status" role="status">Gezeiten werden geladen …</p>
+      <table class="revier-table" id="tide-table" hidden>
+        <thead><tr><th scope="col">Datum</th><th scope="col">Uhrzeit</th><th scope="col">Gezeit</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <a class="revier-textlink" href="https://gezeiten.bsh.de/hoernum_hafen">Gezeiten beim BSH ↗</a>
+    </section>
+  </div>
+
+  <section class="revier-resources" aria-labelledby="resources-title">
+    <h2 id="resources-title">Strömungskarten</h2>
+    <div class="revier-resource-grid">
+      <article>
+        <div class="kicker">BSH · Deutsche Bucht · Gebiet 2</div>
+        <p class="revier-note">Kartenzeit UTC · MEZ +1 h · MESZ +2 h</p>
+        <p class="revier-frame-hint">Karte seitlich verschieben.</p>
+        <div class="revier-frame-scroll" tabindex="0" role="region" aria-label="Strömungskarte, horizontal scrollbar">
+          <iframe class="revier-current-frame" src="https://www2.bsh.de/aktdat/stroemungen/Internetskripte/Auswahl.html?ausschnitt=DB_2" title="BSH-Strömungsvorhersage, Deutsche Bucht Gebiet 2" loading="lazy"></iframe>
+        </div>
+        <a class="revier-textlink" href="https://www2.bsh.de/aktdat/stroemungen/Internetskripte/Auswahl.html?ausschnitt=DB_2" target="_blank" rel="noopener">Karte separat öffnen ↗</a>
+      </article>
+    </div>
+    <p class="revier-source">Vorhersagen ohne Gewähr · Werte gerundet · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </section>
 </main>
 <footer id="kontakt" class="site-footer">

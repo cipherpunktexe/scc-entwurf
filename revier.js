@@ -63,8 +63,50 @@
     return response.json();
   }
 
+  const day = new Intl.DateTimeFormat('de-DE', {
+    timeZone: 'Europe/Berlin', weekday: 'short', day: '2-digit', month: '2-digit'
+  });
+
+  function renderTable(id, rows, emptyMessage) {
+    const table = document.getElementById(id + '-table');
+    if (!table) return;
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    for (const values of rows) {
+      const row = body.insertRow();
+      for (const value of values) row.insertCell().textContent = value;
+    }
+    const status = document.getElementById(id + '-status');
+    table.hidden = rows.length === 0;
+    status.hidden = rows.length > 0;
+    status.textContent = emptyMessage;
+  }
+
+  function windForecast(hourly) {
+    const rows = [];
+    if (Array.isArray(hourly?.time)) {
+      let index = hourly.time.findIndex(time => time * 1000 >= Date.now());
+      for (let count = 0; index >= 0 && index < hourly.time.length && count < 8; index += 3, count++) {
+        const time = hourly.time[index] * 1000;
+        const degrees = hourly.wind_direction_10m?.[index];
+        rows.push([
+          day.format(time) + ' · ' + clock.format(time),
+          Number.isFinite(degrees) ? directionAbbreviations[Math.round(degrees / 45) % 8] : '–',
+          rounded(hourly.wind_speed_10m?.[index], 'kn'),
+          rounded(hourly.wind_gusts_10m?.[index], 'kn')
+        ]);
+      }
+    }
+    renderTable('wind', rows, 'Die Windvorhersage ist derzeit nicht verfügbar.');
+  }
+
   async function weather() {
-    const data = await load('https://api.open-meteo.com/v1/forecast?latitude=54.76&longitude=8.29&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timeformat=unixtime').catch(() => null);
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=54.76&longitude=8.29&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timeformat=unixtime';
+    const details = document.getElementById('wind-table')
+      ? '&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&forecast_days=2'
+      : '';
+    const data = await load(url + details).catch(() => null);
+    if (details) windForecast(data?.hourly);
     const current = data?.current ?? {};
     const [label, symbol] = condition(current.weather_code, current.is_day);
     setLabel('condition', label, label === 'Nieselregen' ? 'Niesel' : label);
@@ -83,12 +125,18 @@
     arrow.setAttribute('visibility', valid ? 'visible' : 'hidden');
     if (valid) arrow.setAttribute('transform', `rotate(${degrees + 180} 27 27)`);
     const stand = document.getElementById('stand');
-    if (stand) stand.textContent = current.time ? '· Stand ' + clock.format(current.time * 1000) + ' Uhr' : '· derzeit nicht verfügbar';
+    if (stand) stand.textContent = current.time ? 'Stand ' + clock.format(current.time * 1000) + ' Uhr (Ortszeit)' : 'Wetter derzeit nicht verfügbar';
   }
 
   let tides = [];
   function showTide() {
-    const next = tides.find(tide => tide.time > Date.now());
+    const upcoming = tides.filter(tide => tide.time > Date.now());
+    const next = upcoming[0];
+    if (document.getElementById('tide-table')) {
+      renderTable('tide', upcoming.slice(0, 8).map(tide => [
+        day.format(tide.time), clock.format(tide.time), tide.event === 'HW' ? 'Hochwasser' : 'Niedrigwasser'
+      ]), 'Die Gezeiten sind derzeit nicht verfügbar. Bitte beim BSH nachsehen.');
+    }
     const high = next?.event === 'HW';
     const time = next ? clock.format(next.time) : '–';
     setLabel('tide', next ? (high ? 'Hochwasser' : 'Niedrigwasser') : 'Gezeiten',
@@ -107,6 +155,8 @@
         .map(item => ({event: item.event, time: Date.parse(item.event_timestamp?.replace(' ', 'T'))}))
         .filter(item => Number.isFinite(item.time))
         .sort((a, b) => a.time - b.time);
+    } else {
+      tides = [];
     }
     showTide();
   }
