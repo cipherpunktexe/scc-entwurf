@@ -316,12 +316,15 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <clipPath id="bogen-rechts" clipPathUnits="objectBoundingBox">
-        <path d="M0 .70 Q0 .64 .04 .64 H.5 C.76 .64 .8 .15 .8 .06 Q.8 0 .84 0 H1 V1 H0Z"/>
-      </clipPath>
-      <clipPath id="bogen-links" clipPathUnits="objectBoundingBox">
-        <path d="M1 .70 Q1 .64 .96 .64 H.5 C.24 .64 .2 .15 .2 .06 Q.2 0 .16 0 H0 V1 H1Z"/>
-      </clipPath>
+      <filter id="bildkante-weich" x="-.15" y="-.15" width="1.3" height="1.3" primitiveUnits="objectBoundingBox">
+        <feGaussianBlur stdDeviation=".018 .035"/>
+      </filter>
+      <mask id="bogen-rechts" maskContentUnits="objectBoundingBox">
+        <path fill="white" filter="url(#bildkante-weich)" d="M-.15 .64 H.5 C.76 .64 .8 .15 .8 .06 Q.8 0 .84 0 H1.15 V1.15 H-.15Z"/>
+      </mask>
+      <mask id="bogen-links" maskContentUnits="objectBoundingBox">
+        <path fill="white" filter="url(#bildkante-weich)" d="M1.15 .64 H.5 C.24 .64 .2 .15 .2 .06 Q.2 0 .16 0 H-.15 V1.15 H1.15Z"/>
+      </mask>
     </defs>
   </svg>
   <div class="route">
@@ -361,40 +364,22 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
         </div>
       </article>
     </div>
-    <div class="artikelpfeile" role="group" aria-label="Beiträge durchblättern">
-      <button data-step="-1" disabled aria-label="Neuerer Beitrag" aria-controls="artikelvorschau"><svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg> Neuer</button>
-      <span>1 von 3</span>
-      <button data-step="1" aria-label="Älterer Beitrag" aria-controls="artikelvorschau">Älter <svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></button>
-    </div>
   </div>
 <a class="quelle" href="https://www.openstreetmap.org/copyright">Küste © OpenStreetMap-Mitwirkende</a>
 </section>
 <script>
 {
   const points = [...document.querySelectorAll('.seekarte button')];
-  const counter = document.querySelector('.artikelpfeile span');
-  const arrows = document.querySelectorAll('.artikelpfeile button');
   const postFor = point => document.getElementById(point.getAttribute('aria-controls'));
   let selected = points[0];
 
   function selectPost(active) {
     if (active === selected) return;
     selected = active;
-    const index = points.indexOf(active);
-    counter.textContent = (index + 1) + ' von ' + points.length;
-    for (const arrow of arrows) {
-      arrow.disabled = !points[index + Number(arrow.dataset.step)];
-    }
     for (const point of points) {
       point.setAttribute('aria-pressed', point === active);
       postFor(point).inert = point !== active;
     }
-  }
-  for (const arrow of arrows) {
-    arrow.addEventListener('click', () => {
-      const next = points.indexOf(selected) + Number(arrow.dataset.step);
-      selectPost(points[next]);
-    });
   }
   for (const point of points) {
     point.prepend(postFor(point).querySelector('img').cloneNode());
