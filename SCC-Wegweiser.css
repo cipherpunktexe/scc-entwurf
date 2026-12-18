@@ -14,55 +14,8 @@
 }
 .wegweiser .signcopy{display:block;margin:0;font:italic clamp(34px,3.8vw,60px)/1.06 Georgia,serif;letter-spacing:-.04em}
 .wegweiser .signcopy b{display:block;font:bold 1em/1.06 Arial;letter-spacing:-.05em}
-.wegweiser address{font-style:normal;margin:0}
+.wegweiser address{font:normal 16px/1.55 Arial,sans-serif;margin:16px 0 0}
 .wegweiser address strong{display:block}
-.location-contact .address-lines {
-  display: block;
-  font-size: 15px;
-  font-weight: normal;
-}
-.wegweiser .location-contact {
-  max-width: 360px;
-  margin-top: 28px;
-  border-top: 1px solid var(--edge);
-}
-.location-contact a {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--edge);
-  text-decoration: none;
-  font-size: 17px;
-  line-height: 1.35;
-}
-.location-contact small {
-  display: block;
-  font: normal 13px/1.5 Arial, sans-serif;
-  color: #466171;
-}
-.wegweiser .location-contact .mui {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  padding: 10px;
-  border-radius: 50%;
-  background: var(--sand);
-  fill: var(--tiefblau);
-}
-.location-contact a::after {
-  content: "";
-  margin: 0 5px 0 auto;
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
-}
-.location-contact a:is(:hover, :focus-visible) .mui {
-  background: var(--segelorange);
-}
 
 .wegweiser .profiles{position:relative;margin:0 auto;width:min(100%,455px);display:grid;gap:12px}
 .wegweiser .profiles::before{
