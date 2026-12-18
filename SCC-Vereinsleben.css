@@ -82,13 +82,30 @@
   .seekarte{max-width:520px;margin:auto;container-type:normal}
   .seekarte button{z-index:1}
   .meldung img{height:calc(.55 * var(--karte))}
-  #meldung-1 img{mask-image:url(#bogen-rechts);object-position:center 25%}
+  /* Der Pfad schneidet die Form aus. Die Verläufe glätten nur den inneren Rand. */
+  #meldung-1 img, #meldung-3 img{
+    --kante:radial-gradient(ellipse 60% 64% at var(--ursprung) top,transparent 94%,#000 106%);
+    -webkit-mask:var(--kante) var(--seite) top / 50% 100% no-repeat,
+      linear-gradient(transparent 60%,#000 68%) var(--ursprung) top / 50% 100% no-repeat;
+    mask:var(--kante) var(--seite) top / 50% 100% no-repeat,
+      linear-gradient(transparent 60%,#000 68%) var(--ursprung) top / 50% 100% no-repeat;
+  }
+  #meldung-1 img{
+    --seite:right;
+    --ursprung:left;
+    clip-path:url(#bogen-rechts);
+    object-position:center 25%
+  }
   #meldung-2 img{
     margin-top:calc(.29 * var(--karte));height:calc(.26 * var(--karte));
     border-radius:14px 14px 0 0;object-position:center 42%;
     mask-image:linear-gradient(to bottom,transparent,#000 18px)
   }
-  #meldung-3 img{mask-image:url(#bogen-links)}
+  #meldung-3 img{
+    --seite:left;
+    --ursprung:right;
+    clip-path:url(#bogen-links)
+  }
   .meldung{display:flex;flex-direction:column;background:transparent}
   .meldung div{flex:1;background:var(--strandweiss)}
   .fotopunkte button img{width:58px}
