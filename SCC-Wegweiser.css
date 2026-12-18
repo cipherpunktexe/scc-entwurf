@@ -1,0 +1,53 @@
+.wegweiser {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:6%;
+  padding:var(--space) var(--pad);
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--strandweiss);
+  color:var(--tiefblau);
+}
+@media(min-width:761px){
+  .wegweiser .location{grid-area:1 / 2}
+}
+.wegweiser .signcopy{display:block;margin:0;font:italic clamp(34px,3.8vw,60px)/1.06 Georgia,serif;letter-spacing:-.04em}
+.wegweiser .signcopy b{display:block;font:bold 1em/1.06 Arial;letter-spacing:-.05em}
+.wegweiser address{font:normal 16px/1.55 Arial,sans-serif;margin:16px 0 0}
+.wegweiser address strong{display:block}
+.wegweiser .profiles{position:relative;margin:0 auto;width:min(100%,455px);display:grid;gap:12px}
+.wegweiser .profiles::before{
+  content:"";
+  position:absolute;
+  inset:-18px auto -200px calc(50% - 12px);
+  width:24px;
+  border-radius:5px;
+  background:repeating-linear-gradient(90deg,#c7ad80 0 4px,#d2b88b 4px 8px,#cdb48b 8px 13px);
+  z-index:-1;
+}
+.wegweiser .profiles a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:16px;padding:12px 12% 12px 7%;background:var(--tiefblau);color:var(--strandweiss);border:0;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%);min-height:72px}
+.wegweiser .profiles a:first-child{background:var(--segelorange);color:var(--tiefblau);transform:rotate(-2.2deg);font-size:20px}
+.wegweiser .profiles a:nth-child(2){background:var(--sand);color:var(--tiefblau);transform:rotate(.4deg) translateX(-3%)}
+.wegweiser .profiles a:last-child{transform:rotate(-1.4deg) translateX(1%)}
+.wegweiser .profiles a:first-child svg{width:29px;fill:none;stroke:currentColor;stroke-width:1.8}
+.wegweiser .profiles a:hover{text-decoration:underline;text-underline-offset:4px}
+.wegweiser .profiles a:focus-visible{box-shadow:inset 0 0 0 4px var(--tiefblau)}
+.wegweiser .profiles a:last-child:focus-visible{box-shadow:inset 0 0 0 4px var(--segelorange)}
+.wegweiser .profiles a:after{content:"↗";margin-left:auto;font:24px Arial}
+.wegweiser .profiles span{display:block;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+.wegweiser .social-platform{font-weight:normal;font-size:13px}
+.wegweiser .social-logo{width:36px;height:36px;flex:none}
+@media(max-width:980px){
+  .wegweiser{grid-template-columns:1.15fr .85fr}
+}
+@media(max-width:760px){
+  .wegweiser{grid-template-columns:1fr;gap:42px}
+  .wegweiser .profiles a{padding-left:5%;gap:9px;font-size:14px}
+  .wegweiser .social-logo{width:28px;height:28px}
+  .wegweiser .profiles a:after{font-size:18px}
+}
+@media(max-width:370px){
+  .wegweiser .profiles a:after{display:none}
+  .wegweiser .profiles a{font-size:13px}
+}

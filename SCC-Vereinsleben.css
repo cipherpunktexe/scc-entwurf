@@ -18,7 +18,7 @@
 .pinnwand a:hover strong{text-decoration:underline}
 #aktuelles{background:var(--tiefblau);color:var(--strandweiss);padding:var(--space) var(--pad)}
 #aktuelles .kicker{color:inherit}
-#aktuelles .kicker:before{content:"";width:26px;height:4px;background:var(--segelorange)}
+#aktuelles .kicker .mui{width:1.28em;height:1.28em;font-size:18px;fill:var(--segelorange)}
 #aktuelles h2{margin:0;font-size:clamp(34px,3.8vw,60px);letter-spacing:-.055em}
 .route{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(310px,1fr);align-items:start;gap:4%}
 .route > [aria-live]{display:grid;align-self:center}
