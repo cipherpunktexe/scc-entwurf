@@ -18,14 +18,14 @@
 .wegweiser address strong{display:block}
 .wegweiser .location-contact {
   max-width: 360px;
-  margin-top: 20px;
+  margin-top: 28px;
   border-top: 1px solid var(--edge);
 }
 .location-contact a {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 0;
+  padding: 7px 0;
   border-bottom: 1px solid var(--edge);
   text-decoration: none;
   font-size: 17px;
