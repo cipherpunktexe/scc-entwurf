@@ -1,6 +1,6 @@
 #revier{display:block;background:var(--tiefblau);color:var(--strandweiss);padding:16px var(--pad);font-weight:400;text-decoration:none;line-height:1.3}
-#revier dl{display:grid;grid-template-columns:1fr 1.2fr 1fr;margin:0;align-items:center}
-#revier dl div{font-size:14px;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:12px;border-left:1px solid #fffdf847}
+#revier dl{display:grid;grid-template-columns:1fr 1.2fr 1fr;margin:0;align-items:stretch}
+#revier dl div{font-size:14px;display:grid;grid-template-columns:auto auto;align-items:center;align-content:center;justify-content:center;column-gap:12px;border-left:1px solid #fffdf847}
 #revier dt{display:contents;white-space:nowrap}
 #revier dd{margin:0;font-size:23px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}
 #revier svg{grid-row:1/3;width:34px;height:34px;color:var(--segelorange);fill:currentColor}
