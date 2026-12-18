@@ -35,7 +35,21 @@
 .seekarte button:nth-child(2){left:50%;top:87.2%}
 .seekarte button:nth-child(3){left:25%;top:34%}
 .seekarte button[aria-pressed=true],.meldung .station{background:var(--segelorange);box-shadow:0 0 0 5px var(--tiefblau),0 0 0 7px var(--segelorange)}
+.fotopunkte{container-type:inline-size}
+.fotopunkte button img,.artikelpfeile{display:none}
+.fotopunkte [aria-pressed=true] img{
+  display:block;position:absolute;width:clamp(58px,13cqw,102px);aspect-ratio:1;
+  border:4px solid var(--segelorange);border-radius:50%;object-fit:cover;
+  box-shadow:0 0 0 4px var(--tiefblau),0 6px 16px #00182566
+}
+.fotopunkte [aria-pressed=true] span{
+  position:absolute;display:grid;place-items:center;top:calc(50% + clamp(13px,3cqw,26px));
+  left:calc(50% + clamp(13px,3cqw,26px));width:28px;height:28px;border-radius:50%;
+  font-size:15px;background:var(--segelorange);box-shadow:0 0 0 3px var(--tiefblau)
+}
+#artikelvorschau img{border-bottom:4px solid var(--segelorange)}
 #aktuelles :focus-visible{outline:3px solid white;outline-offset:9px}
+#aktuelles .fotopunkte button:focus-visible img{outline:3px solid white;outline-offset:5px}
 .quelle{display:inline-block;margin-top:12px;font-size:12px;color:#bdd2db;font-weight:normal}
 .meldung[inert]{visibility:hidden;opacity:0}
 .meldung{position:relative;grid-area:1/1;background:var(--strandweiss);color:var(--tiefblau);border-radius:14px;overflow:hidden}
@@ -53,6 +67,15 @@
   .pinnwand img{aspect-ratio:1.8}
   .seekarte{max-width:520px;margin:auto}
   .meldung img{aspect-ratio:2.8}
+  .fotopunkte [aria-pressed=true] img{width:58px}
+  .fotopunkte [aria-pressed=true] span{width:23px;height:23px;top:34px;left:34px}
+  .artikelpfeile{display:flex;align-items:center;justify-content:space-between;gap:6px;font:bold 14px Arial}
+  .artikelpfeile button{
+    display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;font-size:14px;
+    background:transparent;border:1px solid #fffdf89c;color:var(--strandweiss)
+  }
+  .artikelpfeile button:disabled{opacity:.5;cursor:default}
+  .artikelpfeile button:enabled:active{background:var(--segelorange);color:var(--tiefblau)}
 }
 
 @media(prefers-reduced-motion:no-preference){

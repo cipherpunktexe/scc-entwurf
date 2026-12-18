@@ -330,15 +330,19 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
   </div>
   <div class="route">
     <div>
-      <div class="seekarte" role="group" aria-label="Artikelroute um die Hörnum-Odde">
-        <button aria-pressed="true" aria-controls="meldung-1" aria-label="1 – Hafen – 60 Seemeilen vor Sylt 2026">1</button>
-        <button aria-pressed="false" aria-controls="meldung-2" aria-label="2 – Cat Festival Sylt 2026">2</button>
-        <button aria-pressed="false" aria-controls="meldung-3" aria-label="3 – Cat Festival Sylt 2025">3</button>
+      <div class="seekarte fotopunkte" role="group" aria-label="Artikelroute um die Hörnum-Odde">
+        <button aria-pressed="true" aria-controls="meldung-1" aria-label="1 – Hafen – Neuester Beitrag – 60 Seemeilen vor Sylt 2026"><span>1</span></button>
+        <button aria-pressed="false" aria-controls="meldung-2" aria-label="2 – Cat Festival Sylt 2026"><span>2</span></button>
+        <button aria-pressed="false" aria-controls="meldung-3" aria-label="3 – Cat Festival Sylt 2025"><span>3</span></button>
       </div>
     </div>
-    <div aria-live="polite" aria-atomic="true">
+    <div class="artikelpfeile" role="group" aria-label="Beiträge durchblättern">
+      <button data-step="-1" disabled aria-label="Neuerer Beitrag" aria-controls="artikelvorschau"><svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg> Neuer</button>
+      <span>1 von 3</span>
+      <button data-step="1" aria-label="Älterer Beitrag" aria-controls="artikelvorschau">Älter <svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></button>
+    </div>
+    <div id="artikelvorschau" aria-live="polite" aria-atomic="true">
       <article class="meldung" id="meldung-1">
-        <span class="station" aria-hidden="true">1</span>
         <img src="assets/regatta.webp" alt="" loading="lazy">
         <div>
           <small>24. Juli 2026</small>
@@ -348,7 +352,6 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
         </div>
       </article>
       <article class="meldung" id="meldung-2" inert>
-        <span class="station" aria-hidden="true">2</span>
         <img src="assets/segeln.jpg" alt="" loading="lazy">
         <div>
           <small>24. Juli 2026</small>
@@ -358,7 +361,6 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
         </div>
       </article>
       <article class="meldung" id="meldung-3" inert>
-        <span class="station" aria-hidden="true">3</span>
         <img src="assets/verein.jpg" alt="" loading="lazy">
         <div>
           <small>5. Mai 2025</small>
@@ -373,18 +375,33 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
 </section>
 <script>
 {
-  const points = document.querySelectorAll('.seekarte button');
+  const points = [...document.querySelectorAll('.seekarte button')];
+  const counter = document.querySelector('.artikelpfeile span');
+  const arrows = document.querySelectorAll('.artikelpfeile button');
+  const postFor = point => document.getElementById(point.getAttribute('aria-controls'));
   let selected = points[0];
 
   function selectPost(active) {
     if (active === selected) return;
     selected = active;
+    const index = points.indexOf(active);
+    counter.textContent = (index + 1) + ' von ' + points.length;
+    for (const arrow of arrows) {
+      arrow.disabled = !points[index + Number(arrow.dataset.step)];
+    }
     for (const point of points) {
       point.setAttribute('aria-pressed', point === active);
-      document.getElementById(point.getAttribute('aria-controls')).inert = point !== active;
+      postFor(point).inert = point !== active;
     }
   }
+  for (const arrow of arrows) {
+    arrow.addEventListener('click', () => {
+      const next = points.indexOf(selected) + Number(arrow.dataset.step);
+      selectPost(points[next]);
+    });
+  }
   for (const point of points) {
+    point.prepend(postFor(point).querySelector('img').cloneNode());
     point.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') selectPost(point);
     });
@@ -392,7 +409,7 @@ return '<a href="SCC-Termine.html#event-'+e.a+'"><time datetime="'+e.a+'"><b>'+l
     point.addEventListener('click', event => {
       selectPost(point);
       if (event.detail === 0) {
-        document.querySelector('#' + point.getAttribute('aria-controls') + ' a').focus();
+        postFor(point).querySelector('a').focus();
       }
     });
   }
