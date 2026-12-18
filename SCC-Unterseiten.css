@@ -10,7 +10,8 @@ body { margin: 0; color: var(--tiefblau); background: var(--strandweiss); font: 
 a { color: inherit; font-weight: bold; text-underline-offset: 5px; }
 a:hover { text-decoration: underline; }
 header, nav, .brand { display: flex; align-items: center; justify-content: space-between; gap: 2vw; }
-header { position: relative; z-index: 2; padding: 12px var(--pad); font-size: 15px; }
+html { scroll-padding-top: 100px; }
+header { position: sticky; top: 0; z-index: 10; padding: 12px var(--pad); font-size: 15px; background: var(--strandweiss); }
 header a, .btn { text-decoration: none; }
 .brand { gap: 12px; line-height: 1.04; font-size: 17px; letter-spacing: -.6px; }
 .brand img { width: 58px; }
@@ -34,23 +35,17 @@ h1 { font-size: clamp(30px, 4vw, 52px); line-height: 1.08; letter-spacing: -.05e
 p { max-width: 64ch; }
 .placeholder-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px 24px; margin-top: 20px; }
 .placeholder-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
-footer { background: var(--tiefblau); color: var(--strandweiss); padding: 30px var(--pad); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; font-size: 15px; }
-footer small { display: block; color: var(--segelorange); font: bold 12px Arial; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 10px; }
-footer a { display: flex; gap: 8px; align-items: center; text-decoration: none; min-height: 32px; }
-footer > :last-child { grid-column: 1/-1; }
 :focus-visible { outline: 3px solid var(--segelorange); outline-offset: 3px; box-shadow: 0 0 0 3px var(--tiefblau); }
 @media (max-width: 1100px) {
   header button { display: inline-flex; }
   header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 16px var(--pad); background: var(--strandweiss); box-shadow: 0 12px 20px #092d4320; }
-  header nav.open { display: grid; }
+  header nav.open { display: grid; max-height: calc(100dvh - 100px); overflow-y: auto; }
   header nav a { padding: 12px 0; }
   .brand { margin-right: auto; }
 }
-@media (max-width: 760px) {
-  footer { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  footer > :first-child { grid-column: 1/-1; }
-}
 @media (max-width: 680px) {
+  html { scroll-padding-top: 84px; }
+  header nav.open { max-height: calc(100dvh - 84px); }
   header { gap: 10px; padding: 8px 4%; }
   .brand { font-size: 0; gap: 0; }
   .brand img { width: 52px; }
