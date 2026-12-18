@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500">
+  <title>Artikelroute um die Hörnum-Odde</title>
+  <desc>Vereinfachte Küste nach © OpenStreetMap-Mitwirkende, ODbL. Illustrative Route.</desc>
+  <defs>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#90cedc" stroke-opacity=".15"/>
+    </pattern>
+    <pattern id="sand" width="17" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="3" r="1.25" fill="#c3a56e"/><circle cx="12" cy="10" r="1" fill="#c3a56e"/>
+    </pattern>
+    <path id="coast" d="M300 -49 294 79 285 179 284 238 280 277 298 306 324 332 353 355 364 350 357 347 370 345 391 357 408 372 430 367 441 362 450 352 451 345 445 325 435 323 430 335 422 327 419 306 419 246 422 230 437 201 431 197 435 192 422 204 413 202 430 155 437 158 435 172 437 186 440 156 455 120 468 117 471 109 467 104 470 75 472 58 466 59 461 31 469 -6 475 -50Z"/>
+    <path id="waves" d="M0 0q8 8 16 0t16 0 16 0M0 10q8 8 16 0t16 0 16 0" fill="none" stroke="#83bcc9" stroke-width="2"/>
+    <marker id="direction" markerUnits="userSpaceOnUse" markerWidth="26" markerHeight="28" refX="19" refY="14" orient="auto">
+      <path d="M5 4 19 14 5 24" fill="none" stroke="#ff9b55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <path fill="url(#grid)" d="M0 0H760V500H0z"/>
+  <g stroke="#7abec7" fill="none" stroke-linejoin="round">
+    <use href="#coast" stroke-width="112" opacity=".06"/>
+    <use href="#coast" stroke-width="70" opacity=".1"/>
+    <use href="#coast" stroke-width="34" opacity=".15"/>
+    <use href="#coast" fill="#f2ecde" stroke="#fffdf8" stroke-width="4"/>
+  </g>
+  <path fill="url(#sand)" d="M309 0h46l-31 93 9 44-27 53-13 81 29 44 31 24-37-22-25-38 7-114zm130 0h18l-7 89-23 45-18-20zm-97 248 47 20 20 54 29 24-26 13-65-32-37-48z"/>
+  <g fill="#092d43" text-anchor="middle" font-family="Arial,sans-serif">
+    <text x="370" y="146" font-size="26" font-weight="bold">Hörnum</text>
+    <text x="370" y="109" font-size="15" letter-spacing="5">SYLT</text>
+    <text x="369" y="300" font-size="17" transform="rotate(22 369 300)">Odde</text>
+  </g>
+  <g transform="translate(385 210)" stroke="#092d43" stroke-width="2.5" fill="#fffdf8">
+    <path d="M-13 26h26L7-12H-7Z"/><path fill="#ed642d" stroke="none" d="M-8-4H8l2 12h-20Z"/>
+    <path d="M-19 26h38M-12-13h24M-7-13v-10H7v10M0-29v-7"/><path fill="#ed642d" d="M-10-23 0-30 10-23Z"/>
+  </g>
+  <g fill="#a2c6d3" font-family="Georgia,serif" font-size="25" font-style="italic">
+    <text x="56" y="303">Nordsee</text><text x="501" y="81">Wattenmeer</text>
+  </g>
+  <use href="#waves" x="92" y="329"/><use href="#waves" x="652" y="278"/>
+  <g transform="translate(72 76)" fill="#fffdf8">
+    <text y="-33" text-anchor="middle" font-family="Arial" font-size="18">N</text>
+    <path d="M0-24 13 19 0 11Z"/><path fill="#ff8b38" d="M0-24-13 19 0 11Z"/>
+  </g>
+  <text x="555" y="147" fill="#fffdf8" font-family="Arial,sans-serif" font-weight="bold" font-size="24">Hafen</text>
+  <path d="M428 180H480
+           C549.5 180 580.75 244 560.5 308
+           S492.5 436 380 436
+           C309 436 256.75 404 224.625 354.75
+           S180.5 239 190 170
+           C197 119 216 75 213 28"
+        fill="none" stroke="#ff9b55" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 12"
+        marker-mid="url(#direction)" marker-end="url(#direction)"/>
+</svg>

@@ -1,0 +1,61 @@
+#about .pinnwand{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:18px 1% 8px}
+#about .pinnwand a{
+  display:flex;flex-direction:column;align-items:stretch;gap:0;position:relative;
+  padding:12px;background:white;text-decoration:none;font-weight:normal;
+  box-shadow:0 5px 16px #092d431c;transform:rotate(-1.6deg)
+}
+#about .pinnwand a:last-child{transform:rotate(1.6deg)}
+#about .pinnwand a:before{
+  content:"";position:absolute;top:-13px;left:37%;width:26%;height:34px;
+  background:repeating-linear-gradient(90deg,#ffcc85cb 0 1px,#f6d69edb 1px 3px);transform:rotate(5deg)
+}
+#about .pinnwand a:last-child:before{transform:rotate(-7deg)}
+.pinnwand img{width:100%;aspect-ratio:2.05;object-fit:cover;object-position:50% 62%}
+#about .pinnwand h3{margin:20px 4% 10px;font:italic clamp(30px,3vw,46px)/1 Georgia,serif;letter-spacing:-.045em}
+#about .pinnwand p{margin:0 4% 8px;max-width:48ch;font-size:16px}
+.pinnwand strong,.meldung a{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px}
+.pinnwand strong{margin:auto 4% 4px}
+.pinnwand a:hover strong{text-decoration:underline}
+#aktuelles{background:var(--tiefblau);color:var(--strandweiss);padding:var(--space) var(--pad)}
+#aktuelles .kicker{color:inherit}
+#aktuelles .kicker:before{content:"";width:26px;height:4px;background:var(--segelorange)}
+#aktuelles h2{margin:0;font-size:clamp(34px,3.8vw,60px);letter-spacing:-.055em}
+.route{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(310px,1fr);align-items:start;gap:4%}
+.route > [aria-live]{display:grid;align-self:center}
+.seekarte{position:relative;aspect-ratio:760/500;background:url(assets/hoernum-route.svg) center/contain no-repeat}
+.seekarte button,.meldung .station{
+  display:grid;place-items:center;position:absolute;
+  width:clamp(44px,3.8vw,60px);aspect-ratio:1;min-height:0;padding:0;border-radius:50%;
+  font:bold clamp(16px,1.6vw,22px) Arial;background:var(--strandweiss);color:var(--tiefblau);
+  box-shadow:0 0 0 5px #092d43
+}
+.seekarte button{transform:translate(-50%,-50%)}
+.meldung .station{top:20px;left:20px}
+.seekarte button:nth-child(1){left:63.1579%;top:36%}
+.seekarte button:nth-child(2){left:50%;top:87.2%}
+.seekarte button:nth-child(3){left:25%;top:34%}
+.seekarte button[aria-pressed=true],.meldung .station{background:var(--segelorange);box-shadow:0 0 0 5px var(--tiefblau),0 0 0 7px var(--segelorange)}
+#aktuelles :focus-visible{outline:3px solid white;outline-offset:9px}
+.quelle{display:inline-block;margin-top:12px;font-size:12px;color:#bdd2db;font-weight:normal}
+.meldung[inert]{visibility:hidden;opacity:0}
+.meldung{position:relative;grid-area:1/1;background:var(--strandweiss);color:var(--tiefblau);border-radius:14px;overflow:hidden}
+.meldung img{display:block;width:100%;aspect-ratio:2.15;object-fit:cover}
+.meldung div{padding:clamp(18px,2vw,32px)}
+.meldung small{font:bold 12px Arial;letter-spacing:1px;text-transform:uppercase}
+.meldung h3{margin:10px 0;font-size:clamp(25px,2.2vw,36px);line-height:1.08;letter-spacing:-.04em}
+.meldung p{margin:0 0 10px;font-size:16px}
+.meldung a{width:fit-content}
+#aktuelles .meldung a:focus-visible{outline-color:var(--tiefblau);outline-offset:2px}
+@media(max-width:760px){
+  #about .pinnwand,.route{grid-template-columns:1fr;gap:24px}
+  #about .pinnwand{gap:42px}
+  #about .pinnwand a{padding:8px}
+  .pinnwand img{aspect-ratio:1.8}
+  .seekarte{max-width:520px;margin:auto}
+  .meldung img{aspect-ratio:2.8}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .seekarte button{transition:background .22s,box-shadow .22s}
+  .meldung{transition:opacity .28s,visibility .28s}
+}
