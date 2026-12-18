@@ -65,8 +65,23 @@
   #about .pinnwand{gap:42px}
   #about .pinnwand a{padding:8px}
   .pinnwand img{aspect-ratio:1.8}
-  .seekarte{max-width:520px;margin:auto}
-  .meldung img{aspect-ratio:2.8}
+  .route{gap:12px;container-type:inline-size}
+  .route > [aria-live]{
+    /* Die obere Bildkante folgt der Route. Die Karte bleibt darüber bedienbar. */
+    --karte:min(100cqw,520px);
+    margin-top:calc(-12px - .35 * var(--karte))
+  }
+  .seekarte{max-width:520px;margin:auto;container-type:normal}
+  .seekarte button{z-index:1}
+  .meldung img{height:calc(.55 * var(--karte))}
+  #meldung-1 img{clip-path:url(#bogen-rechts);object-position:center 25%}
+  #meldung-2 img{
+    margin-top:calc(.29 * var(--karte));height:calc(.26 * var(--karte));
+    border-radius:14px 14px 0 0;object-position:center 42%
+  }
+  #meldung-3 img{clip-path:url(#bogen-links)}
+  .meldung{display:flex;flex-direction:column;background:transparent}
+  .meldung div{flex:1;background:var(--strandweiss)}
   .fotopunkte [aria-pressed=true] img{width:58px}
   .fotopunkte [aria-pressed=true] span{width:23px;height:23px;top:34px;left:34px}
   .artikelpfeile{display:flex;align-items:center;justify-content:space-between;gap:6px;font:bold 14px Arial}

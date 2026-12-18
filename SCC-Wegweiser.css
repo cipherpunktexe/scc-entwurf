@@ -16,6 +16,11 @@
 .wegweiser .signcopy b{display:block;font:bold 1em/1.06 Arial;letter-spacing:-.05em}
 .wegweiser address{font:normal 16px/1.55 Arial,sans-serif;margin:16px 0 0}
 .wegweiser address strong{display:block}
+.wegweiser .location-contact{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px}
+.wegweiser .location-contact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;text-decoration:none}
+.wegweiser .location-contact a:hover{text-decoration:underline}
+.wegweiser .location-contact .mui{color:var(--segelorange);fill:currentColor;width:19px;height:19px;flex:none}
+
 .wegweiser .profiles{position:relative;margin:0 auto;width:min(100%,455px);display:grid;gap:12px}
 .wegweiser .profiles::before{
   content:"";
@@ -24,17 +29,19 @@
   width:24px;
   border-radius:5px;
   background:repeating-linear-gradient(90deg,#c7ad80 0 4px,#d2b88b 4px 8px,#cdb48b 8px 13px);
+  box-shadow:3px 1px 5px #092d431c;
   z-index:-1;
 }
-.wegweiser .profiles a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:16px;padding:12px 12% 12px 7%;background:var(--tiefblau);color:var(--strandweiss);border:0;clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%);min-height:72px}
-.wegweiser .profiles a:first-child{background:var(--segelorange);color:var(--tiefblau);transform:rotate(-2.2deg);font-size:20px}
-.wegweiser .profiles a:nth-child(2){background:var(--sand);color:var(--tiefblau);transform:rotate(.4deg) translateX(-3%)}
+.wegweiser .profiles a{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:16px;padding:12px 12% 12px 7%;--schildfarbe:var(--tiefblau);background:transparent;color:var(--strandweiss);border:0;min-height:72px;position:relative;isolation:isolate;filter:drop-shadow(2px 4px 3px #092d432b)}
+.wegweiser .profiles a::before{content:"";position:absolute;inset:0;background:var(--schildfarbe);clip-path:polygon(0 0,91% 0,100% 50%,91% 100%,0 100%);z-index:-1}
+.wegweiser .profiles a:first-child{--schildfarbe:var(--segelorange);background:transparent;color:var(--tiefblau);transform:rotate(-2.2deg);font-size:20px}
+.wegweiser .profiles a:nth-child(2){--schildfarbe:var(--sand);background:transparent;color:var(--tiefblau);transform:rotate(.4deg) translateX(-3%)}
 .wegweiser .profiles a:last-child{transform:rotate(-1.4deg) translateX(1%)}
 .wegweiser .profiles a:first-child svg{width:29px;fill:none;stroke:currentColor;stroke-width:1.8}
 .wegweiser .profiles a:hover{text-decoration:underline;text-underline-offset:4px}
-.wegweiser .profiles a:focus-visible{box-shadow:inset 0 0 0 4px var(--tiefblau)}
-.wegweiser .profiles a:last-child:focus-visible{box-shadow:inset 0 0 0 4px var(--segelorange)}
-.wegweiser .profiles a:after{content:"↗";margin-left:auto;font:24px Arial}
+.wegweiser .profiles a:focus-visible::before{box-shadow:inset 0 0 0 4px var(--tiefblau)}
+.wegweiser .profiles a:last-child:focus-visible::before{box-shadow:inset 0 0 0 4px var(--segelorange)}
+.wegweiser .profiles a:after{content:"↗";margin-left:auto;flex:none;font:24px Arial}
 .wegweiser .profiles span{display:block;line-height:1.35;overflow-wrap:anywhere;min-width:0}
 .wegweiser .social-platform{font-weight:normal;font-size:13px}
 .wegweiser .social-logo{width:36px;height:36px;flex:none}
@@ -48,6 +55,7 @@
   .wegweiser .profiles a:after{font-size:18px}
 }
 @media(max-width:370px){
-  .wegweiser .profiles a:after{display:none}
-  .wegweiser .profiles a{font-size:13px}
+  .wegweiser .profiles a:after{font-size:16px}
+  .wegweiser .profiles a{font-size:13px;gap:6px}
+  .wegweiser .profiles a:first-child{font-size:18px}
 }
