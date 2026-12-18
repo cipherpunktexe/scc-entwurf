@@ -3,20 +3,20 @@
   bar.innerHTML = `
     <dl id="revier-messwerte">
       <div>
-        <dt><svg id="weather-icon" viewBox="0 0 32 32" aria-hidden="true" visibility="hidden"></svg><span id="condition">Wetter</span></dt>
+        <dt><svg id="weather-icon" viewBox="0 0 32 32" aria-hidden="true" visibility="hidden"></svg><span id="condition"><span class="full-label">Wetter</span><span class="short-label" aria-hidden="true">Wetter</span></span></dt>
         <dd id="temperature">–</dd>
       </div>
       <div class="wind">
         <dt><svg class="compass" viewBox="0 0 54 54" aria-hidden="true">
           <circle cx="27" cy="27" r="26" fill="none" stroke="#fffdf86b"/>
           <path visibility="hidden" d="M27 8 17 37l10-6 10 6Z"/>
-        </svg><span id="direction">Wind</span></dt>
+        </svg><span id="direction"><span class="full-label">Wind</span><span class="short-label" aria-hidden="true">Wind</span></span></dt>
         <dd id="speed">–</dd>
         <dd class="gust" id="gust">Böen –</dd>
       </div>
       <div>
-        <dt><svg class="tide-icon" visibility="hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 15-1.41-1.41L13 18.17V2h-2v16.17l-4.59-4.59L5 15l7 7z"/></svg><span id="tide">Gezeiten</span></dt>
-        <dd id="tide-time">–</dd>
+        <dt><svg class="tide-icon" visibility="hidden" viewBox="0 0 24 24" aria-hidden="true"><path d="m19 15-1.41-1.41L13 18.17V2h-2v16.17l-4.59-4.59L5 15l7 7z"/></svg><span id="tide"><span class="full-label">Gezeiten</span><span class="short-label" aria-hidden="true">Gezeiten</span></span></dt>
+        <dd id="tide-time"><span class="full-label">–</span><span class="short-label" aria-hidden="true">–</span></dd>
       </div>
     </dl>`;
 
@@ -24,6 +24,12 @@
     timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit'
   });
   const directions = ['Nord', 'Nordost', 'Ost', 'Südost', 'Süd', 'Südwest', 'West', 'Nordwest'];
+  const directionAbbreviations = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW'];
+  function setLabel(id, full, short = full) {
+    const element = document.getElementById(id);
+    element.querySelector('.full-label').textContent = full;
+    element.querySelector('.short-label').textContent = short;
+  }
   const set = (id, value) => { document.getElementById(id).textContent = value; };
   const rounded = (value, unit) => Number.isFinite(value) ? Math.round(value) + ' ' + unit : '–';
 
@@ -61,7 +67,7 @@
     const data = await load('https://api.open-meteo.com/v1/forecast?latitude=54.76&longitude=8.29&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn&timeformat=unixtime').catch(() => null);
     const current = data?.current ?? {};
     const [label, symbol] = condition(current.weather_code, current.is_day);
-    set('condition', label);
+    setLabel('condition', label, label === 'Nieselregen' ? 'Niesel' : label);
     const icon = document.getElementById('weather-icon');
     icon.innerHTML = symbol;
     icon.setAttribute('visibility', symbol ? 'visible' : 'hidden');
@@ -70,7 +76,9 @@
     set('gust', 'Böen ' + rounded(current.wind_gusts_10m, 'kn'));
     const degrees = current.wind_direction_10m;
     const valid = Number.isFinite(degrees) && degrees >= 0 && degrees <= 360;
-    set('direction', valid ? 'Wind aus ' + directions[Math.round(degrees / 45) % 8] : 'Wind');
+    const sector = Math.round(degrees / 45) % 8;
+    setLabel('direction', valid ? 'Wind aus ' + directions[sector] : 'Wind',
+      valid ? 'Wind ' + directionAbbreviations[sector] : 'Wind');
     const arrow = bar.querySelector('.compass path');
     arrow.setAttribute('visibility', valid ? 'visible' : 'hidden');
     if (valid) arrow.setAttribute('transform', `rotate(${degrees + 180} 27 27)`);
@@ -82,8 +90,10 @@
   function showTide() {
     const next = tides.find(tide => tide.time > Date.now());
     const high = next?.event === 'HW';
-    set('tide', next ? (high ? 'Hochwasser' : 'Niedrigwasser') : 'Gezeiten');
-    set('tide-time', next ? clock.format(next.time) + ' Uhr' : '–');
+    const time = next ? clock.format(next.time) : '–';
+    setLabel('tide', next ? (high ? 'Hochwasser' : 'Niedrigwasser') : 'Gezeiten',
+      next ? (high ? 'HW' : 'NW') : 'Tide');
+    setLabel('tide-time', next ? time + ' Uhr' : time, time);
     const icon = bar.querySelector('.tide-icon');
     icon.setAttribute('visibility', next ? 'visible' : 'hidden');
     icon.style.transform = high ? 'rotate(180deg)' : '';
