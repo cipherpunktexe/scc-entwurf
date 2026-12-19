@@ -5,33 +5,39 @@
 <link rel="stylesheet" href="revier.css"><link rel="stylesheet" href="SCC-Revierseite.css"><script defer src="revier.js"></script>
 </head><body>
 <header><a class="brand" href="index.html"><img src="assets/logo.png" alt="SCC Hörnum">Sylter Catamaran<br>Club</a>
-  <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false">Menü <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false">Menü <svg class="nav-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></button>
   <nav id="nav" aria-label="Hauptnavigation">
-    <div class="nav-group">
-      <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-sail"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v13H3L11 3Zm2 2 7 11h-7M3 19h18l-3 3H6Z"/></svg>Angebote<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="nav-submenu" id="nav-sail" hidden>
-        <a href="SCC-Schnuppern.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm4-14-2 6-6 2 2-6 6-2Z"/></svg>Schnuppersegeln</a>
-        <a href="SCC-Segelschule.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Segeln lernen</a>
-        <a href="SCC-Verleih.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-4 5H7zM12 3v13M12 3l7 10h-7M10 6l-5 7h5"/></svg>Boot mieten</a>
-        <a href="SCC-Verein.html#jugend"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 10l8 3 8-3M12 13v4m-4 5 4-5 4 5"/></svg>Jugendsegeln</a>
+    <div class="nav-content">
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-sail"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3v13H3L11 3Zm2 2 7 11h-7M3 19h18l-3 3H6Z"/></svg>Mitmachen<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-submenu" id="nav-sail" hidden>
+          <div class="nav-submenu-content">
+            <a href="SCC-Schnuppern.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm4-14-2 6-6 2 2-6 6-2Z"/></svg>Schnuppersegeln</a>
+            <a href="SCC-Segelschule.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Segeln lernen</a>
+            <a href="SCC-Verleih.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h18l-4 5H7zM12 3v13M12 3l7 10h-7M10 6l-5 7h5"/></svg>Boot mieten</a>
+            <a href="SCC-Verein.html#jugend"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 10l8 3 8-3M12 13v4m-4 5 4-5 4 5"/></svg>Jugendsegeln</a>
+            <a class="nav-join" href="SCC-Mitgliedschaft.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 21v-2a5 5 0 0 1 5-5h4m6-2v8m-4-4h8"/></svg>Mitglied werden</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <a href="SCC-Termine.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/></svg>Termine</a>
-    <a href="SCC-Revier.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m-7 2 2 2m12-2-2 2M8 13a4 4 0 0 1 8 0M3 16c3-3 6 3 9 0s6 3 9 0M3 21c3-3 6 3 9 0s6 3 9 0"/></svg>Revier &amp; Wetter</a>
-    <div class="nav-group">
-      <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-people"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-8a4 4 0 0 1 0 8"/></svg>Verein<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="nav-submenu" id="nav-people" hidden>
-        <a href="SCC-Verein.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 11v6m0-10v.1"/></svg>Über uns</a>
-        <a href="SCC-Aktuelles.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg>Aktuelles</a>
-        <a href="SCC-Verein.html#vorstand"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 15h8M12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Vorstand</a>
-        <a href="SCC-Verein.html#geschichte"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-7M3 4v8h8m1-5v5l4 2"/></svg>Vereinsgeschichte</a>
-        <a href="SCC-Mitgliedschaft.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM3 21v-2a5 5 0 0 1 5-5h4m6-2v8m-4-4h8"/></svg>Mitglied werden</a>
+      <a href="SCC-Termine.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5h2m4 0h2"/></svg>Termine &amp; Regatten</a>
+      <a href="SCC-Revier.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m-7 2 2 2m12-2-2 2M8 13a4 4 0 0 1 8 0M3 16c3-3 6 3 9 0s6 3 9 0M3 21c3-3 6 3 9 0s6 3 9 0"/></svg>Revier &amp; Wetter</a>
+      <div class="nav-group">
+        <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls="nav-people"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-8a4 4 0 0 1 0 8"/></svg>Verein<svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="nav-submenu" id="nav-people" hidden>
+          <div class="nav-submenu-content">
+            <a href="SCC-Verein.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 11v6m0-10v.1"/></svg>Über uns</a>
+            <a href="SCC-Aktuelles.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg>Aktuelles</a>
+            <a href="SCC-Menschen.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-8a4 4 0 0 1 0 8"/></svg>Menschen im SCC</a>
+            <a href="SCC-Verein.html#geschichte"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-7M3 4v8h8m1-5v5l4 2"/></svg>Vereinsgeschichte</a>
+          </div>
+        </div>
       </div>
-    </div>
-    <a href="SCC-Kontakt.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Kontakt</a>
-    <div class="nav-clubhaus">
-      <a class="btn" href="https://scc.clubhaus.cloud/login" aria-describedby="clubhaus-tooltip"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-7h4v7"/></svg>ClubHaus <svg class="nav-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg></a>
-      <span class="nav-tooltip" id="clubhaus-tooltip" role="tooltip">Unsere Vereinssoftware</span>
+      <a href="SCC-Kontakt.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Kontakt</a>
+      <div class="nav-clubhaus">
+        <a class="btn" href="https://scc.clubhaus.cloud/login" aria-describedby="clubhaus-tooltip"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v11h14V10M10 21v-7h4v7"/></svg>ClubHaus <svg class="nav-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m0-7L10 14M10 4H4v16h16v-6"/></svg></a>
+        <span class="nav-tooltip" id="clubhaus-tooltip" role="tooltip">Mitgliederlogin</span>
+      </div>
     </div>
   </nav>
 </header>

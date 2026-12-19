@@ -6,7 +6,9 @@ let hoverOpened = null;
 
 function setGroup(toggle, open) {
   toggle.setAttribute('aria-expanded', open);
-  document.getElementById(toggle.getAttribute('aria-controls')).hidden = !open;
+  const submenu = document.getElementById(toggle.getAttribute('aria-controls'));
+  submenu.hidden = !open;
+  submenu.inert = !open;
 }
 
 function closeGroups() {
@@ -16,6 +18,7 @@ function closeGroups() {
 
 function setMenu(open) {
   navigation.classList.toggle('open', open);
+  navigation.inert = mobileNavigation.matches && !open;
   menuToggle.setAttribute('aria-expanded', open);
   if (!open) closeGroups();
 }
@@ -77,8 +80,13 @@ navigation.addEventListener('click', event => {
   if (event.target.closest('a')) setMenu(false);
 });
 
-document.addEventListener('click', event => {
+function closeMenuOutside(event) {
   if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+}
+
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', event => {
+  if (navigation.classList.contains('open')) closeMenuOutside(event);
 });
 
 document.addEventListener('keydown', event => {
@@ -95,4 +103,5 @@ document.addEventListener('keydown', event => {
 
 mobileNavigation.addEventListener('change', () => setMenu(false));
 window.addEventListener('hashchange', markCurrentPage);
+setMenu(false);
 markCurrentPage();
