@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Über uns · SCC Hörnum</title><link rel="stylesheet" href="SCC-Unterseiten.css"><link rel="stylesheet" href="SCC-Footer.css">
 <link rel="stylesheet" href="SCC-Navigation.css">
+<link rel="stylesheet" href="SCC-Verein.css">
 <script defer src="SCC-Navigation.js"></script>
+<script defer src="SCC-Galerie.js"></script>
 </head><body>
 <header><a class="brand" href="index.html"><img src="assets/logo.png" alt="SCC Hörnum">Sylter Catamaran<br>Club</a>
   <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false">Menü <svg class="nav-menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></button>
@@ -40,14 +42,88 @@
     <span class="nav-tooltip" id="clubhaus-tooltip" role="tooltip">Mitgliederlogin</span>
   </div>
 </header>
-<main class="subpage">
-  <a class="back" href="index.html"><svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg> Zur Startseite</a>
-  <section class="placeholder" aria-labelledby="page-title">
-    <div class="kicker">Platzhalter · Seitenkonzept</div>
-    <h1 id="page-title">Über uns</h1>
-    <p>Hier stellen wir künftig den Sylter Catamaran Club, das <span id="jugend">Jugendsegeln</span> und die <span id="geschichte">Vereinsgeschichte</span> vor.</p>
-    <h2 id="menschen">Menschen im SCC</h2>
-    <p>Hier erzählen Mitglieder künftig, wie sie zum Segeln gekommen sind und was sie im Verein machen.</p>
+<main class="verein">
+  <section class="intro" aria-labelledby="page-title">
+    <div>
+      <div class="kicker">Sylter Catamaran Club</div>
+      <h1 id="page-title">Über uns</h1>
+      <p>Am Hörnumer Strand treffen wir uns zum Katamaransegeln. Manche stehen zum ersten Mal am Ruder, andere segeln seit Jahren Regatten. Was uns verbindet, ist die Freude daran, gemeinsam aufs Wasser zu gehen.</p>
+    </div>
+    <figure>
+      <img src="assets/vereinsleben.webp" alt="Die Segelgemeinschaft vor dem Vereinsheim in Hörnum">
+      <figcaption>Wir in Hörnum</figcaption>
+    </figure>
+  </section>
+  <nav class="abschnitte" aria-label="Auf dieser Seite">
+    <a href="#jugendarbeit">Jugendarbeit</a>
+    <a href="#menschen">Menschen im SCC</a>
+    <a href="#vorstand">Vorstand</a>
+    <a href="#galerie">Bildergalerie</a>
+  </nav>
+
+  <section id="jugendarbeit" aria-labelledby="jugendarbeit-titel">
+    <h2 id="jugendarbeit-titel">Jugendarbeit</h2>
+    <div class="jugend" id="jugend">
+      <img src="assets/jugend.webp" alt="Katamarane am Strand vor den Hörnumer Dünen">
+      <div>
+        <h3>Jugendsegeln</h3>
+        <ul>
+          <li>Erste Schritte auf dem Katamaran</li>
+          <li>Trainingszeiten für Kinder und Jugendliche</li>
+          <li>Ausrüstung fürs erste Treffen</li>
+        </ul>
+        <a class="btn" href="mailto:sccsylt@gmail.com?subject=Jugendsegeln">Zum Jugendsegeln anfragen</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="menschen">
+    <div>
+      <div class="kicker">Mitgliederporträts</div>
+      <h2>Menschen im SCC</h2>
+      <p>Vom ersten Schlag vor Hörnum bis zur ersten Regatta gibt es viele Geschichten.</p>
+    </div>
+    <article class="portraet">
+      <img src="assets/regatta.webp" alt="Segler neben einer blau-weißen Zielflagge" loading="lazy">
+      <div>
+        <small>Beispielporträt</small>
+        <h3>Max Mustermann</h3>
+        <p>Kurzvorstellung des Mitglieds, Einstieg ins Segeln und Engagement im SCC.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="vorstand">
+    <div class="kicker">Ehrenamt</div>
+    <h2>Vorstand</h2>
+    <p>Den Vorstand erreichst du über die Vereinsadresse.</p>
+    <ul>
+      <li>Namen und Fotos der Vorstandsmitglieder</li>
+      <li>Ämter und Zuständigkeiten</li>
+    </ul>
+    <a href="mailto:sccsylt@gmail.com">sccsylt@gmail.com</a>
+  </section>
+
+  <section id="galerie" data-albums-url="" aria-labelledby="galerie-titel">
+    <div class="kicker" id="galerie-quelle">ClubHaus · Beispielalben</div>
+    <h2 id="galerie-titel">Bildergalerie</h2>
+    <noscript>Bitte aktiviere JavaScript, um die Alben zu öffnen.</noscript>
+    <p id="galerie-status" role="status"></p>
+    <div id="album-pfad"></div>
+    <div class="alben"></div>
+    <div class="fotos"></div>
+    <dialog aria-label="Fotoansicht">
+      <div class="bildleiste">
+        <span id="bildnummer"></span>
+        <button type="button" autofocus>Schließen</button>
+      </div>
+      <img alt="">
+      <div class="bildleiste">
+        <button type="button" aria-label="Vorheriges Foto">←</button>
+        <span id="bildtitel" aria-live="polite"></span>
+        <button type="button" aria-label="Nächstes Foto">→</button>
+      </div>
+    </dialog>
   </section>
 </main>
 <footer id="kontakt" class="site-footer">

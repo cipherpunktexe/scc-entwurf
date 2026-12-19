@@ -1,0 +1,149 @@
+.verein {
+  --abstand: clamp(42px, 6vw, 88px);
+  --rand: max(var(--pad), (100% - 1240px) / 2);
+}
+.verein section { padding: var(--abstand) var(--rand); }
+.verein h1 { font-size: clamp(56px, 7vw, 108px); }
+.verein h2 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 3.6vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+.verein .jugend h3 { margin: 0; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.15; }
+.verein #jugendarbeit > h2 { margin-bottom: 32px; }
+.verein img { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; }
+.verein ul { margin: 16px 0 0; padding-left: 1.25em; }
+.verein li + li { margin-top: 4px; }
+.verein li::marker { color: var(--segelorange); }
+.verein ul + a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; }
+.verein :is(.intro, .jugend, #menschen) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--abstand);
+}
+.verein .intro, .verein #galerie { background: var(--sand); }
+.verein .intro p { font-size: clamp(18px, 1.55vw, 23px); }
+.verein figure {
+  position: relative;
+  margin: 0;
+  padding: 12px;
+  background: white;
+  box-shadow: 0 5px 16px #092d431c;
+  transform: rotate(1.6deg);
+}
+.verein figure::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 37%;
+  width: 26%;
+  height: 34px;
+  background: repeating-linear-gradient(90deg, #ffcc85cb 0 1px, #f6d69edb 1px 3px);
+  transform: rotate(-6deg);
+}
+.verein figcaption {
+  margin: 16px 3% 6px;
+  font: italic clamp(26px, 2.5vw, 40px)/1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.verein .abschnitte, .verein #menschen {
+  color: var(--strandweiss);
+  background: var(--tiefblau);
+}
+.portraet {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  align-items: center;
+  padding: 12px;
+  gap: 20px;
+  color: var(--tiefblau);
+  background: var(--strandweiss);
+}
+.portraet img { aspect-ratio: auto; height: 100%; object-position: 85% center; }
+.portraet div { padding: 12px 12px 12px 0; }
+.portraet small { font-size: 12px; font-weight: bold; letter-spacing: 1.4px; text-transform: uppercase; }
+.portraet h3 { margin: 6px 0 12px; font: italic 30px/1.1 Georgia, serif; }
+.portraet p { font-size: 16px; }
+@media (min-width: 761px) and (max-width: 1100px), (max-width: 560px) {
+  .portraet { grid-template-columns: 1fr; gap: 4px; }
+  .portraet img { aspect-ratio: 1.6; object-position: center 70%; }
+  .portraet div { padding: 12px; }
+}
+.verein .abschnitte {
+  padding: 10px var(--rand);
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 3vw;
+  font-size: 16px;
+}
+.abschnitte a { padding: 11px 0; text-decoration: none; }
+.abschnitte a:hover { text-decoration: underline var(--segelorange) 2px; }
+@media (max-width: 760px) {
+  .verein :is(.intro, .jugend, #menschen) { grid-template-columns: 1fr; }
+  .verein .abschnitte { display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: 15px; }
+  .jugend img { order: 1; }
+  .verein .btn { text-align: center; }
+}
+
+#galerie button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+#album-pfad:not(:empty), .bildleiste {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#album-pfad h3 { margin: 0; font-size: 24px; }
+#album-pfad button, #galerie .bildleiste button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  font-weight: bold;
+  border-radius: 24px;
+  color: var(--tiefblau);
+  background: var(--segelorange);
+}
+#galerie :where(.alben, .fotos):not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
+#galerie .alben button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: white;
+  padding: 12px;
+  max-width: 600px;
+  box-shadow: 0 5px 16px #092d431c;
+}
+.alben strong { margin: 14px 6px 6px; font: italic 30px/1.1 Georgia, serif; }
+.alben small { margin: auto 6px 4px; font-weight: bold; }
+.alben small::after { content: " →"; color: var(--tiefblau); }
+#galerie :is(.alben, .fotos) button:hover { box-shadow: 0 0 0 4px var(--segelorange); }
+#galerie .fotos:not(:empty) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+}
+#galerie { overflow-wrap: anywhere; }
+#galerie dialog {
+  width: min(96vw, 1100px);
+  background: var(--tiefblau);
+  color: var(--strandweiss);
+  border: 0;
+  border-radius: 12px;
+}
+#galerie dialog::backdrop { background: #041926e6; }
+#galerie dialog img { height: 62dvh; object-fit: contain; margin: 12px 0; }
+.bildleiste { justify-content: space-between; }
+#bildtitel { flex: 1; text-align: center; }
+body:has(#galerie dialog[open]) { overflow: hidden; }
