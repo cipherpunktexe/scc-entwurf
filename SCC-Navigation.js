@@ -1,6 +1,8 @@
 const navigation = document.querySelector('#nav');
 const menuToggle = document.querySelector('.nav-toggle');
 const groupToggles = navigation.querySelectorAll('.nav-group-toggle');
+const mobileNavigation = window.matchMedia('(max-width: 1100px)');
+let hoverOpened = null;
 
 function setGroup(toggle, open) {
   toggle.setAttribute('aria-expanded', open);
@@ -9,6 +11,7 @@ function setGroup(toggle, open) {
 
 function closeGroups() {
   groupToggles.forEach(toggle => setGroup(toggle, false));
+  hoverOpened = null;
 }
 
 function setMenu(open) {
@@ -17,15 +20,56 @@ function setMenu(open) {
   if (!open) closeGroups();
 }
 
+function markCurrentPage() {
+  const links = [...navigation.querySelectorAll('a[href]')];
+  const pageLinks = links.filter(link => link.host === location.host && link.pathname === location.pathname);
+  const current = pageLinks.find(link => link.hash && link.hash === location.hash)
+    || pageLinks.find(link => !link.hash);
+  const related = location.pathname.endsWith('/SCC-CatFestival.html')
+    ? links.find(link => link.getAttribute('href') === 'SCC-Termine.html')
+    : null;
+
+  links.forEach(link => {
+    link.classList.toggle('nav-current', link === current || link === related);
+    link.removeAttribute('aria-current');
+  });
+  groupToggles.forEach(toggle => {
+    toggle.classList.toggle('nav-current', Boolean(toggle.parentElement.querySelector('.nav-submenu .nav-current')));
+  });
+  if (current) current.setAttribute('aria-current', current.hash ? 'location' : 'page');
+}
+
 menuToggle.addEventListener('click', () => {
   setMenu(!navigation.classList.contains('open'));
 });
 
 groupToggles.forEach(toggle => {
+  const group = toggle.parentElement;
   toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'false';
+    const open = toggle.getAttribute('aria-expanded') === 'false' || hoverOpened === toggle;
     closeGroups();
     setGroup(toggle, open);
+  });
+
+  group.addEventListener('pointerenter', event => {
+    if (mobileNavigation.matches || event.pointerType !== 'mouse') return;
+    if (toggle.getAttribute('aria-expanded') === 'true') return;
+    closeGroups();
+    setGroup(toggle, true);
+    hoverOpened = toggle;
+  });
+
+  group.addEventListener('pointerleave', event => {
+    if (mobileNavigation.matches || event.pointerType !== 'mouse') return;
+    if (group.querySelector('.nav-submenu').contains(document.activeElement)) return;
+    setGroup(toggle, false);
+    if (hoverOpened === toggle) hoverOpened = null;
+  });
+
+  group.addEventListener('focusout', event => {
+    if (mobileNavigation.matches || group.contains(event.relatedTarget) || group.matches(':hover')) return;
+    setGroup(toggle, false);
+    if (hoverOpened === toggle) hoverOpened = null;
   });
 });
 
@@ -49,4 +93,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setMenu(false));
+mobileNavigation.addEventListener('change', () => setMenu(false));
+window.addEventListener('hashchange', markCurrentPage);
+markCurrentPage();
