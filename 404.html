@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 – Gekentert. · SCC Hörnum</title>
+  <!-- Auch bei verschachtelten Fehler-URLs vom Projektstamm aus verlinken. -->
+  <base href="/scc-entwurf/">
+  <script>
+    const base = document.querySelector('base');
+    if (location.protocol === 'file:') base.remove();
+    else if (!location.pathname.startsWith('/scc-entwurf/')) {
+      base.href = location.pathname.startsWith('/website/') ? '/website/' : '/';
+    }
+  </script>
+  <link rel="stylesheet" href="SCC-Unterseiten.css">
+  <style>
+    main {
+      min-height: 100svh;
+      max-width: 1600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+      align-content: center;
+      align-items: center;
+      gap: clamp(32px, 4vw, 64px) 2vw;
+      padding: 48px 5vw;
+    }
+    .brand {
+      grid-column: 1 / -1;
+      justify-self: start;
+      justify-content: flex-start;
+      gap: 12px;
+      font-size: 16px;
+      text-decoration: none;
+    }
+    .brand img { width: 62px; height: auto; }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(40px, 4.8vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .code {
+      display: block;
+      font-size: clamp(100px, 12.3vw, 192px);
+      line-height: .9;
+      margin-bottom: 20px;
+    }
+    .boat { display: block; width: 100%; height: auto; }
+    p { margin: 0 0 30px; max-width: 42ch; font-size: 18px; line-height: 1.5; }
+    .btn { min-height: 52px; padding: 12px 25px; }
+    .btn:hover { background: var(--tiefblau); color: var(--strandweiss); }
+    @media (max-width: 700px) {
+      main { grid-template-columns: 1fr; gap: 24px; padding: 32px 6vw; }
+      .brand { grid-column: auto; }
+      .brand img { width: 52px; }
+      .code { margin-bottom: 10px; }
+      .boat { grid-row: 2; max-width: 520px; justify-self: center; }
+      p { margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="">
+      <span>Sylter Catamaran<br>Club</span>
+    </a>
+    <div>
+      <h1><span class="code">404</span>Gekentert.</h1>
+      <p>Die gesuchte Seite wurde nicht gefunden. Sie wurde möglicherweise verschoben oder gelöscht, oder die Adresse ist falsch.</p>
+      <a class="btn" href="index.html">
+        <svg class="mui" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20z"/></svg>
+        Zur Startseite
+      </a>
+    </div>
+    <img class="boat" src="assets/Hobie-16.svg" width="1190" height="520"
+         alt="Eine Möwe sitzt auf dem Rumpf eines gekenterten Hobie 16.">
+  </main>
+</body>
+</html>
