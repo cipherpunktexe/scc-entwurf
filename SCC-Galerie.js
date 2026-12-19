@@ -14,12 +14,16 @@
   const sample = (file, title) => ({ url: 'assets/' + file, title });
   const examples = [
     { name: 'Regatten', photos: [
-      sample('regatta.webp', 'Am Start der Regatta'),
-      sample('catfestival-2022.webp', 'Katamarane beim Cat Festival 2022')
+      sample('catfestival-2022.webp', 'Katamarane beim Cat Festival 2022'),
+      sample('regatta.webp', 'Am Start der Regatta')
     ], children: [
       { name: 'Cat Festival 2024', children: [], photos: [
         sample('catfestival-2024.webp', 'Cat Festival 2024')
       ] }
+    ] },
+    { name: 'Segeln vor Sylt', children: [], photos: [
+      sample('mitmachen-schnuppern.jpg', 'Segelgruppe am Strand'),
+      sample('mitmachen-segelkurs.jpg', 'Katamarane auf dem Wasser')
     ] },
     { name: 'Am Hörnumer Strand', children: [], photos: [
       sample('jugend.webp', 'Katamarane vor den Dünen'),

@@ -1,92 +1,203 @@
+html { scroll-padding-top: var(--kopf, 82px); }
 .verein {
-  --abstand: clamp(42px, 6vw, 88px);
+  --space: clamp(44px, 6vw, 88px);
   --rand: max(var(--pad), (100% - 1240px) / 2);
 }
-.verein section { padding: var(--abstand) var(--rand); }
-.verein h1 { font-size: clamp(56px, 7vw, 108px); }
-.verein h2 {
-  margin: 0 0 18px;
-  font-size: clamp(32px, 3.6vw, 56px);
-  line-height: 1.05;
+.verein section { padding: var(--space) var(--rand); }
+.verein h2:not(.signcopy) {
+  margin: 0 0 24px;
+  font-size: clamp(32px, 3.8vw, 60px);
+  line-height: 1.06;
   letter-spacing: -.05em;
 }
-.verein .jugend h3 { margin: 0; font-size: clamp(24px, 2.5vw, 36px); line-height: 1.15; }
-.verein #jugendarbeit > h2 { margin-bottom: 32px; }
 .verein img { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; }
-.verein ul { margin: 16px 0 0; padding-left: 1.25em; }
-.verein li + li { margin-top: 4px; }
-.verein li::marker { color: var(--segelorange); }
-.verein ul + a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; }
-.verein :is(.intro, .jugend, #menschen) {
+.verein .intro {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--rand) 1fr 1fr var(--rand);
   align-items: center;
-  gap: var(--abstand);
+  row-gap: clamp(28px, 4vw, 56px);
+  padding: clamp(32px, 4vw, 60px) 0 0;
 }
-.verein .intro, .verein #galerie { background: var(--sand); }
-.verein .intro p { font-size: clamp(18px, 1.55vw, 23px); }
-.verein figure {
-  position: relative;
+.intro h1 {
+  grid-column: 2;
   margin: 0;
-  padding: 12px;
-  background: white;
-  box-shadow: 0 5px 16px #092d431c;
-  transform: rotate(1.6deg);
+  font-size: clamp(52px, 7vw, 108px);
+  line-height: 1;
 }
-.verein figure::before {
-  content: "";
-  position: absolute;
-  top: -13px;
-  left: 37%;
-  width: 26%;
-  height: 34px;
-  background: repeating-linear-gradient(90deg, #ffcc85cb 0 1px, #f6d69edb 1px 3px);
-  transform: rotate(-6deg);
+.intro img {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 1;
+  object-position: center 47%;
 }
-.verein figcaption {
-  margin: 16px 3% 6px;
-  font: italic clamp(26px, 2.5vw, 40px)/1 Georgia, serif;
-  letter-spacing: -.045em;
-}
-.verein .abschnitte, .verein #menschen {
+.stichpunkte { margin: 0; padding-left: 1.2em; }
+.stichpunkte li + li { margin-top: 8px; }
+.stichpunkte li::marker { color: var(--segelorange); }
+#menschen {
   color: var(--strandweiss);
   background: var(--tiefblau);
 }
-.portraet {
-  display: grid;
-  grid-template-columns: 35% 1fr;
+.vorstand-mail {
   align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  text-decoration: none;
+}
+.verein .kicker::before { content: none; }
+.verein .kicker, #jugendarbeit-titel { display: flex; align-items: center; gap: 9px; }
+.verein .kicker svg, #jugendarbeit-titel svg, .vorstand-mail svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.verein .kicker svg, #jugendarbeit-titel svg, .jugend figcaption span { color: var(--segelorange); }
+#jugendarbeit { background: var(--sand); }
+.jugend {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: var(--space);
+}
+.jugend figure { margin: 0; }
+.strandfotos {
+  position: relative;
+  padding: 3% 6% 14% 2%;
+}
+.strandfotos img {
+  border: clamp(6px, .7vw, 11px) solid var(--strandweiss);
+  box-shadow: 0 6px 16px #092d4326;
+  transform: rotate(-4deg);
+  aspect-ratio: 1.5;
+}
+.strandfotos img + img {
+  position: absolute;
+  width: 40%;
+  aspect-ratio: 1.18;
+  right: 1%;
+  bottom: 3%;
+  transform: rotate(7deg);
+}
+.strandfotos::after {
+  content: "";
+  position: absolute;
+  width: 25%;
+  height: 7%;
+  top: 0;
+  left: 32%;
+  background: #ffb05dc9;
+  transform: rotate(-9deg);
+}
+.jugend figcaption { margin-top: 12px; font-size: 14px; text-align: center; }
+.jugend figcaption span { font-size: 21px; vertical-align: middle; }
+#jugendarbeit-titel { margin-bottom: 6px; }
+#jugendarbeit-titel svg { width: .85em; height: .85em; }
+.jugend .unterzeile {
+  margin-bottom: 24px;
+  font: italic clamp(22px, 2.2vw, 34px)/1.15 Georgia, serif;
+}
+.jugend .btn { margin-top: 24px; text-align: center; }
+
+.portraet-kopf, .blaettern { display: flex; align-items: center; gap: 10px; }
+.portraet-kopf { justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; }
+#menschen h2 { margin: 0; }
+.blaettern button {
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  font-size: 24px;
+  border: 1px solid;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.blaettern button:disabled { opacity: .4; cursor: default; }
+.blaettern button:enabled:hover { background: var(--segelorange); color: var(--tiefblau); }
+#portraets {
+  --luecke: 3%;
+  display: flex;
+  gap: var(--luecke);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1%;
+  scrollbar-width: none;
+  padding: 44px 1% 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #portraets { scroll-behavior: smooth; }
+  .alben img { transition: transform .35s ease; }
+  .alben button:hover img { transform: scale(1.05); }
+}
+#portraets article {
+  position: relative;
+  scroll-snap-align: start;
+  flex: 0 0 calc((100% - 2 * var(--luecke)) / 3);
   padding: 12px;
-  gap: 20px;
+  background: white;
   color: var(--tiefblau);
-  background: var(--strandweiss);
+  box-shadow: 0 6px 12px #0003;
+  transform: rotate(-1.4deg);
 }
-.portraet img { aspect-ratio: auto; height: 100%; object-position: 85% center; }
-.portraet div { padding: 12px 12px 12px 0; }
-.portraet small { font-size: 12px; font-weight: bold; letter-spacing: 1.4px; text-transform: uppercase; }
-.portraet h3 { margin: 6px 0 12px; font: italic 30px/1.1 Georgia, serif; }
-.portraet p { font-size: 16px; }
-@media (min-width: 761px) and (max-width: 1100px), (max-width: 560px) {
-  .portraet { grid-template-columns: 1fr; gap: 4px; }
-  .portraet img { aspect-ratio: 1.6; object-position: center 70%; }
-  .portraet div { padding: 12px; }
+#portraets article:nth-child(even) { transform: rotate(1.4deg); }
+#portraets article::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 36%;
+  width: 28%;
+  height: 32px;
+  background: repeating-linear-gradient(90deg, #ffcc85cb 0 1px, #f6d69edb 1px 3px);
+  transform: rotate(-5deg);
 }
-.verein .abschnitte {
-  padding: 10px var(--rand);
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0 3vw;
-  font-size: 16px;
+#portraets img { aspect-ratio: 1.45; }
+#portraets h3 { margin: 18px 3% 8px; font: italic clamp(24px, 2.2vw, 34px)/1.1 Georgia, serif; letter-spacing: -.045em; }
+#portraets p { margin: 0 3% 12px; font-size: 16px; }
+.vorstandsliste {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 36px 0 20px;
 }
-.abschnitte a { padding: 11px 0; text-decoration: none; }
-.abschnitte a:hover { text-decoration: underline var(--segelorange) 2px; }
+.vorstandsliste li { display: grid; justify-items: center; }
+.vorstandsliste span {
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 10vw, 150px);
+  aspect-ratio: 1;
+  background: var(--sand);
+  border-radius: 50%;
+  font: italic clamp(34px, 4vw, 56px) Georgia, serif;
+}
+.vorstandsliste strong { margin-top: 16px; font-size: clamp(20px, 2vw, 28px); letter-spacing: -.04em; }
+.vorstand-mail { display: flex; width: fit-content; margin: auto; }
+.vorstand-mail:hover { text-decoration: underline; }
+.wegweiser .profiles a::after { content: "→"; }
+
+@media (max-width: 900px) {
+  #portraets article { flex-basis: 48.5%; }
+}
 @media (max-width: 760px) {
-  .verein :is(.intro, .jugend, #menschen) { grid-template-columns: 1fr; }
-  .verein .abschnitte { display: grid; grid-template-columns: auto auto; justify-content: space-between; font-size: 15px; }
-  .jugend img { order: 1; }
-  .verein .btn { text-align: center; }
+  .verein .intro { grid-template-columns: var(--pad) 1fr var(--pad); row-gap: 22px; }
+  .intro .stichpunkte { grid-column: 2; }
+  .intro img { aspect-ratio: 2; }
+  .jugend { grid-template-columns: 1fr; gap: 32px; }
+  .jugend figure { width: min(100%, 460px); justify-self: center; order: 1; }
+  .jugend figcaption { font-size: 13px; }
+  .vorstandsliste li { grid-template-columns: auto 1fr; column-gap: 18px; justify-items: start; }
+  .vorstandsliste { grid-template-columns: 1fr; }
+  .vorstandsliste span { grid-row: span 2; width: 72px; }
+  .vorstandsliste strong { margin: 0; align-self: end; }
+  .vorstand-mail { margin-left: 0; }
+}
+@media (max-width: 600px) {
+  #portraets { --luecke: 6%; padding-inline: 2%; scroll-padding-inline: 2%; }
+  #portraets article { flex-basis: 87%; }
 }
 
+#galerie { background: var(--sand); }
 #galerie button {
   cursor: pointer;
   font: inherit;
@@ -118,17 +229,49 @@
   margin-top: 32px;
 }
 #galerie .alben button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  justify-content: end;
+  gap: 6px;
+  min-height: clamp(200px, 17vw, 270px);
   text-align: left;
-  background: white;
-  padding: 12px;
-  max-width: 600px;
-  box-shadow: 0 5px 16px #092d431c;
+  border-radius: 14px;
+  background: var(--tiefblau);
+  color: white;
+  padding: clamp(18px, 2vw, 32px);
 }
-.alben strong { margin: 14px 6px 6px; font: italic 30px/1.1 Georgia, serif; }
-.alben small { margin: auto 6px 4px; font-weight: bold; }
-.alben small::after { content: " →"; color: var(--tiefblau); }
+.alben button::before, .alben img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: -2;
+}
+.alben button::before {
+  content: "";
+  background: linear-gradient(transparent 15%, #041e32eb);
+  z-index: -1;
+}
+.alben strong { font: italic clamp(28px, 2.5vw, 40px)/1.1 Georgia, serif; }
+.alben small { display: flex; align-items: center; gap: 9px; font-weight: bold; }
+.alben small::before {
+  content: "";
+  width: 15px;
+  height: 11px;
+  border: 2px solid;
+  border-radius: 3px;
+  box-shadow: -3px 3px 0 -2px var(--tiefblau), -4px 4px 0 -2px white;
+}
+@media (min-width: 761px) {
+  #galerie .alben:has(> :nth-child(3)):not(:empty) {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 18px;
+  }
+  .alben:has(> :nth-child(3)) button:first-child { grid-row: span 2; }
+  .alben:has(> :nth-child(3)) button:first-child strong { font-size: clamp(36px, 4vw, 60px); }
+}
 #galerie :is(.alben, .fotos) button:hover { box-shadow: 0 0 0 4px var(--segelorange); }
 #galerie .fotos:not(:empty) {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));

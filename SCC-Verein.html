@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Über uns · SCC Hörnum</title><link rel="stylesheet" href="SCC-Unterseiten.css"><link rel="stylesheet" href="SCC-Footer.css">
 <link rel="stylesheet" href="SCC-Navigation.css">
+<link rel="stylesheet" href="SCC-Wegweiser.css">
 <link rel="stylesheet" href="SCC-Verein.css">
+<script defer src="SCC-Verein.js"></script>
 <script defer src="SCC-Navigation.js"></script>
 <script defer src="SCC-Galerie.js"></script>
 </head><body>
@@ -27,8 +29,7 @@
           <div class="nav-submenu-content">
             <a class="nav-about" href="SCC-Verein.html">Über uns</a>
             <a href="SCC-Aktuelles.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg>Aktuelles</a>
-            <a href="SCC-Verein.html#menschen"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.9M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8-8a4 4 0 0 1 0 8"/></svg>Menschen im SCC</a>
-            <a class="nav-contact" href="SCC-Kontakt.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Kontakt &amp; Anfahrt</a>
+            <a href="SCC-Kontakt.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Kontakt</a>
           </div>
         </div>
       </div>
@@ -44,68 +45,85 @@
 </header>
 <main class="verein">
   <section class="intro" aria-labelledby="page-title">
-    <div>
-      <div class="kicker">Sylter Catamaran Club</div>
-      <h1 id="page-title">Über uns</h1>
-      <p>Am Hörnumer Strand treffen wir uns zum Katamaransegeln. Manche stehen zum ersten Mal am Ruder, andere segeln seit Jahren Regatten. Was uns verbindet, ist die Freude daran, gemeinsam aufs Wasser zu gehen.</p>
-    </div>
-    <figure>
-      <img src="assets/vereinsleben.webp" alt="Die Segelgemeinschaft vor dem Vereinsheim in Hörnum">
-      <figcaption>Wir in Hörnum</figcaption>
-    </figure>
+    <h1 id="page-title">Über uns</h1>
+    <ul class="stichpunkte">
+      <li>Wer wir sind und was uns verbindet</li>
+      <li>Katamaransegeln am Hörnumer Strand</li>
+      <li>Gemeinsame Törns, Regatten und Vereinsleben</li>
+    </ul>
+    <img src="assets/segeln.jpg" alt="Bunte Katamarane in einer langen Reihe am Hörnumer Strand">
   </section>
-  <nav class="abschnitte" aria-label="Auf dieser Seite">
-    <a href="#jugendarbeit">Jugendarbeit</a>
-    <a href="#menschen">Menschen im SCC</a>
-    <a href="#vorstand">Vorstand</a>
-    <a href="#galerie">Bildergalerie</a>
-  </nav>
+
+  <section id="menschen" aria-labelledby="menschen-titel">
+    <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M16 4q6 4 0 8m2 3q4 1 4 6"/></svg>Beispielporträts</div>
+    <div class="portraet-kopf">
+      <h2 id="menschen-titel">Menschen im SCC</h2>
+      <div class="blaettern">
+        <button type="button" aria-label="Vorheriges Porträt" aria-controls="portraets">←</button>
+        <button type="button" aria-label="Nächstes Porträt" aria-controls="portraets">→</button>
+      </div>
+    </div>
+    <p>Vom ersten Schlag vor Hörnum bis zur ersten Regatta gibt es viele Geschichten.</p>
+    <div id="portraets" tabindex="0" role="region" aria-label="Mitgliederporträts">
+      <article>
+        <img src="assets/regatta.webp" alt="Segler neben der Zielflagge" loading="lazy">
+        <h3>Vorname Nachname</h3>
+        <p>Platzhalter für die Kurzvorstellung des Mitglieds.</p>
+      </article>
+      <article>
+        <img src="assets/mitmachen-mitgliedschaft.jpg" alt="Segelcrew mit Pokalen am Katamaran" loading="lazy">
+        <h3>Vorname Nachname</h3>
+        <p>Platzhalter für die Kurzvorstellung des Mitglieds.</p>
+      </article>
+      <article>
+        <img src="assets/mitmachen-schnuppern.jpg" alt="Gruppe in Schwimmwesten am Strand" loading="lazy">
+        <h3>Vorname Nachname</h3>
+        <p>Platzhalter für die Kurzvorstellung des Mitglieds.</p>
+      </article>
+      <article>
+        <img src="assets/vereinsleben.webp" alt="Mitglieder vor dem Vereinsheim" loading="lazy">
+        <h3>Vorname Nachname</h3>
+        <p>Platzhalter für die Kurzvorstellung des Mitglieds.</p>
+      </article>
+    </div>
+  </section>
 
   <section id="jugendarbeit" aria-labelledby="jugendarbeit-titel">
-    <h2 id="jugendarbeit-titel">Jugendarbeit</h2>
     <div class="jugend" id="jugend">
-      <img src="assets/jugend.webp" alt="Katamarane am Strand vor den Hörnumer Dünen">
+      <figure>
+        <div class="strandfotos">
+          <img src="assets/jugend.webp" alt="Eine Gruppe macht am Hörnumer Strand einen Katamaran startklar">
+          <img src="assets/mitmachen-segelkurs.jpg" alt="Zwei Katamarane mit bunten Segeln auf dem Wasser">
+        </div>
+        <figcaption><a href="https://www.sterne-des-sports.de/presse/news/detail/postsportverein-gewinnt-in-schleswig-holstein"><span aria-hidden="true">★</span> Kleiner Stern des Sports in Silber · 2025</a></figcaption>
+      </figure>
       <div>
-        <h3>Jugendsegeln</h3>
-        <ul>
-          <li>Erste Schritte auf dem Katamaran</li>
-          <li>Trainingszeiten für Kinder und Jugendliche</li>
-          <li>Ausrüstung fürs erste Treffen</li>
+        <h2 id="jugendarbeit-titel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18l-3 4H6zM12 3v11H5zM15 5v9h5z"/></svg>Jugendarbeit</h2>
+        <p class="unterzeile">Jetzt bist du am Ruder.</p>
+        <ul class="stichpunkte">
+          <li>Alter und Vorkenntnisse</li>
+          <li>Was Kinder und Jugendliche an Bord lernen</li>
+          <li>Trainingszeiten und Treffpunkt</li>
+          <li>Ausrüstung für den ersten Törn</li>
         </ul>
-        <a class="btn" href="mailto:sccsylt@gmail.com?subject=Jugendsegeln">Zum Jugendsegeln anfragen</a>
+        <a class="btn" href="mailto:sccsylt@gmail.com?subject=Jugendsegeln">Jugendsegeln anfragen <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </section>
-
-  <section id="menschen">
-    <div>
-      <div class="kicker">Mitgliederporträts</div>
-      <h2>Menschen im SCC</h2>
-      <p>Vom ersten Schlag vor Hörnum bis zur ersten Regatta gibt es viele Geschichten.</p>
-    </div>
-    <article class="portraet">
-      <img src="assets/regatta.webp" alt="Segler neben einer blau-weißen Zielflagge" loading="lazy">
-      <div>
-        <small>Beispielporträt</small>
-        <h3>Max Mustermann</h3>
-        <p>Kurzvorstellung des Mitglieds, Einstieg ins Segeln und Engagement im SCC.</p>
-      </div>
-    </article>
   </section>
 
   <section id="vorstand">
-    <div class="kicker">Ehrenamt</div>
+    <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M7 11h10M2 14q10 14 20 0M2 18v-4h4m12 0h4v4"/></svg>Ehrenamt</div>
     <h2>Vorstand</h2>
-    <p>Den Vorstand erreichst du über die Vereinsadresse.</p>
-    <ul>
-      <li>Namen und Fotos der Vorstandsmitglieder</li>
-      <li>Ämter und Zuständigkeiten</li>
+    <ul class="vorstandsliste">
+      <li><span aria-hidden="true">CK</span><strong>Claus Kullen</strong>1. Vorsitzender</li>
+      <li><span aria-hidden="true">HK</span><strong>Hannes Kleist</strong>2. Vorsitzender</li>
+      <li><span aria-hidden="true">KH</span><strong>Klaus Heermann</strong>Vertretungsberechtigter</li>
     </ul>
-    <a href="mailto:sccsylt@gmail.com">sccsylt@gmail.com</a>
+    <a class="vorstand-mail" href="mailto:sccsylt@gmail.com?subject=Vorstand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Vorstand kontaktieren</a>
   </section>
 
   <section id="galerie" data-albums-url="" aria-labelledby="galerie-titel">
-    <div class="kicker" id="galerie-quelle">ClubHaus · Beispielalben</div>
+    <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg><span id="galerie-quelle">ClubHaus · Beispielalben</span></div>
     <h2 id="galerie-titel">Bildergalerie</h2>
     <noscript>Bitte aktiviere JavaScript, um die Alben zu öffnen.</noscript>
     <p id="galerie-status" role="status"></p>
@@ -124,6 +142,16 @@
         <button type="button" aria-label="Nächstes Foto">→</button>
       </div>
     </dialog>
+  </section>
+  <section class="wegweiser" aria-labelledby="beitritt">
+    <div class="location">
+      <div class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2q0-5 7-5t7 5v2M19 6v8m-4-4h8"/></svg>Mitmachen</div>
+      <h2 class="signcopy" id="beitritt"><b>Werde Teil</b> unseres Clubs.</h2>
+    </div>
+    <div class="profiles">
+      <a href="SCC-Mitgliedschaft.html">Mitglied werden</a>
+      <a href="SCC-Kontakt.html">Kontakt &amp; Anfahrt</a>
+    </div>
   </section>
 </main>
 <footer id="kontakt" class="site-footer">

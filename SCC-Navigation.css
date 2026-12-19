@@ -91,21 +91,27 @@ header #nav .nav-submenu .nav-about {
     url(assets/mitmachen-mitgliedschaft.jpg) center 48% / cover;
 }
 header #nav .nav-about:hover { filter: brightness(1.1); }
-header #nav .nav-submenu :is(.nav-join, .nav-contact) {
+header #nav a.nav-join {
   grid-column: 1 / -1;
   margin-top: 8px;
-  border-top: 1px solid #092d431c;
-  border-radius: 0 0 6px 6px;
+  background-color: var(--segelorange);
+  color: var(--tiefblau);
+  font-size: 16px;
+  font-weight: 700;
+  padding-inline: 16px;
 }
-header #nav :is(.nav-join, .nav-contact, .nav-about)::after {
+header #nav a.nav-join:is(:hover, :focus-visible) {
+  background-color: #ffab6b;
+  box-shadow: inset 0 0 0 2px var(--tiefblau);
+}
+header #nav :is(.nav-join, .nav-about)::after {
   content: "→" / "";
   margin-left: auto;
   font-size: 20px;
 }
-header #nav :is(.nav-join, .nav-contact)::after { color: #d9610b; }
-header #nav .nav-submenu .nav-current,
-header #nav .nav-shortcuts .nav-current { box-shadow: inset 3px 0 var(--segelorange); }
-header #nav .nav-submenu .nav-current:not(.nav-about) { background-color: var(--sand); }
+header #nav .nav-submenu .nav-current { box-shadow: inset 3px 0 var(--segelorange); }
+header #nav .nav-join.nav-current { box-shadow: inset 0 0 0 2px var(--tiefblau); }
+header #nav .nav-submenu .nav-current:not(.nav-about, .nav-join) { background-color: var(--sand); }
 header #nav .nav-icon,
 header .nav-chevron,
 header .nav-external,
@@ -248,8 +254,7 @@ header .nav-clubhaus:focus-within .nav-tooltip {
   header #nav .nav-submenu a { padding: 7px 8px; min-height: 46px; }
   header #nav .nav-submenu .nav-about { min-height: 96px; margin-block: 6px 4px; }
   header #nav .nav-shortcuts { display: grid; gap: 4px; padding-top: 16px; }
-  header #nav .nav-shortcuts a { padding: 10px; border-radius: 8px; }
-  header #nav .nav-shortcuts .nav-join { background: var(--sand); }
+  header #nav .nav-shortcuts .nav-join { min-height: 52px; border-radius: 8px; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   header { --nav-duration: 0ms; }

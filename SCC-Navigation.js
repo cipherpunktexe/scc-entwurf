@@ -4,9 +4,7 @@ const groupToggles = navigation.querySelectorAll('.nav-group-toggle');
 const mobileNavigation = window.matchMedia('(max-width: 1100px)');
 const clubhaus = document.querySelector('.nav-clubhaus');
 const shortcuts = navigation.querySelector('.nav-shortcuts');
-const contact = navigation.querySelector('.nav-contact');
 const join = navigation.querySelector('.nav-join');
-const contactMenu = contact.parentElement;
 const joinMenu = join.parentElement;
 let hoverOpened = null;
 
@@ -15,10 +13,9 @@ function layoutNavigation() {
   setMenu(false);
   if (mobileNavigation.matches) {
     menuToggle.before(clubhaus);
-    shortcuts.append(contact, join);
+    shortcuts.append(join);
   } else {
     navigation.after(clubhaus);
-    contactMenu.append(contact);
     joinMenu.append(join);
   }
   markCurrentPage();
