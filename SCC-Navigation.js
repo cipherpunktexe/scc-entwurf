@@ -2,7 +2,27 @@ const navigation = document.querySelector('#nav');
 const menuToggle = document.querySelector('.nav-toggle');
 const groupToggles = navigation.querySelectorAll('.nav-group-toggle');
 const mobileNavigation = window.matchMedia('(max-width: 1100px)');
+const clubhaus = document.querySelector('.nav-clubhaus');
+const shortcuts = navigation.querySelector('.nav-shortcuts');
+const contact = navigation.querySelector('.nav-contact');
+const join = navigation.querySelector('.nav-join');
+const contactMenu = contact.parentElement;
+const joinMenu = join.parentElement;
 let hoverOpened = null;
+
+// Keep tab order and the active group in sync with the visible layout.
+function layoutNavigation() {
+  setMenu(false);
+  if (mobileNavigation.matches) {
+    menuToggle.before(clubhaus);
+    shortcuts.append(contact, join);
+  } else {
+    navigation.after(clubhaus);
+    contactMenu.append(contact);
+    joinMenu.append(join);
+  }
+  markCurrentPage();
+}
 
 function setGroup(toggle, open) {
   toggle.setAttribute('aria-expanded', open);
@@ -56,7 +76,7 @@ groupToggles.forEach(toggle => {
 
   group.addEventListener('pointerenter', event => {
     if (mobileNavigation.matches || event.pointerType !== 'mouse') return;
-    if (toggle.getAttribute('aria-expanded') === 'true') return;
+    if (toggle.getAttribute('aria-expanded') === 'true' || navigation.querySelector('.nav-submenu:focus-within')) return;
     closeGroups();
     setGroup(toggle, true);
     hoverOpened = toggle;
@@ -64,20 +84,20 @@ groupToggles.forEach(toggle => {
 
   group.addEventListener('pointerleave', event => {
     if (mobileNavigation.matches || event.pointerType !== 'mouse') return;
-    if (group.querySelector('.nav-submenu').contains(document.activeElement)) return;
+    if (hoverOpened !== toggle || group.contains(document.activeElement)) return;
     setGroup(toggle, false);
     if (hoverOpened === toggle) hoverOpened = null;
   });
 
   group.addEventListener('focusout', event => {
-    if (mobileNavigation.matches || group.contains(event.relatedTarget) || group.matches(':hover')) return;
+    if (mobileNavigation.matches || group.contains(event.relatedTarget)) return;
     setGroup(toggle, false);
     if (hoverOpened === toggle) hoverOpened = null;
   });
 });
 
 navigation.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+  if (event.target === navigation || event.target.closest('a')) setMenu(false);
 });
 
 function closeMenuOutside(event) {
@@ -101,7 +121,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-mobileNavigation.addEventListener('change', () => setMenu(false));
+mobileNavigation.addEventListener('change', layoutNavigation);
 window.addEventListener('hashchange', markCurrentPage);
-setMenu(false);
-markCurrentPage();
+layoutNavigation();
