@@ -2,7 +2,9 @@ html { scroll-padding-top: var(--kopf, 82px); }
 .verein {
   --space: clamp(44px, 6vw, 88px);
   --rand: max(var(--pad), (100% - 1240px) / 2);
+  padding-top: clamp(24px, 4vw, 56px);
 }
+.verein > .back { margin-left: var(--rand); }
 .verein section { padding: var(--space) var(--rand); }
 .verein h2:not(.signcopy) {
   margin: 0 0 24px;
@@ -16,7 +18,7 @@ html { scroll-padding-top: var(--kopf, 82px); }
   grid-template-columns: var(--rand) 1fr 1fr var(--rand);
   align-items: center;
   row-gap: clamp(28px, 4vw, 56px);
-  padding: clamp(32px, 4vw, 60px) 0 0;
+  padding: 0;
 }
 .intro h1 {
   grid-column: 2;
