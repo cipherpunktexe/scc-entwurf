@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none">
+  <defs>
+    <g id="grass" stroke="#958d61" stroke-width="1.7" stroke-linecap="round">
+      <path d="M0 0Q-1-42-24-64M2 0Q7-47 26-75M5 0Q12-31 34-48M-3 0Q-17-35-38-39M1 0Q-8-56 4-87"/>
+      <path d="M-5 0Q-16-55-39-70M7 0Q24-42 45-43M3 0Q15-36 11-68M-2 0Q-13-41-12-52" stroke="#c3a773"/>
+    </g>
+    <g id="gull" stroke="#092d43" stroke-width="2.8" stroke-linecap="round">
+      <path d="M0 0Q13-5 24 6Q30-6 46-8"/>
+    </g>
+  </defs>
+  <circle cx="605" cy="127" r="63" fill="#ffb16e"/>
+  <use href="#gull" transform="translate(672 47) rotate(-6)"/>
+  <use href="#gull" transform="translate(733 23) scale(.62) rotate(12)"/>
+  <use href="#gull" transform="translate(754 65) scale(.44)"/>
+  <path fill="#a2c9ce" d="M0 127H1440V240H0z"/>
+  <path fill="#73a8b4" d="M0 145Q238 131 505 152T965 147T1440 145V240H0z"/>
+  <path stroke="#fffdf8" stroke-linecap="round" stroke-width="3" d="M535 134h117m-69 7h94m-121 8h63m-41 9h70m-44 10h-23m214-31h63m-445 7h46m211 23h39"/>
+  <path fill="#f2ecde" d="M0 76C155 54 214 126 391 158S670 198 830 166S1120 132 1440 69V240H0Z"/>
+  <path fill="#e9dcc2" d="M0 101C168 84 216 160 458 185S954 164 1120 152S1307 81 1440 88V240H0Z"/>
+  <use href="#grass" transform="translate(90 157) scale(1.3)"/>
+  <use href="#grass" transform="translate(145 163) scale(.9)"/>
+  <use href="#grass" transform="translate(181 170) scale(.58)"/>
+  <use href="#grass" transform="translate(1252 155) scale(.8)"/>
+  <use href="#grass" transform="translate(1305 146) scale(1.35)"/>
+  <use href="#grass" transform="translate(1370 128) scale(.85)"/>
+  <path fill="#ded0ae" d="M0 144Q112 129 246 172T568 220Q746 232 965 186T1235 144Q1358 118 1440 124V240H0Z"/>
+</svg>
